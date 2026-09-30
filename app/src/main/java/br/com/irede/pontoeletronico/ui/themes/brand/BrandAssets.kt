@@ -14,10 +14,12 @@ data class BrandAssets(
     @param:DrawableRes val logo: Int,
 )
 
-val brandAssets = BrandAssets(
-    logo = R.mipmap.ic_launcher,
-)
+val brandAssets =
+    BrandAssets(
+        logo = R.mipmap.ic_launcher,
+    )
 
-val LocalBrandAssets = staticCompositionLocalOf<BrandAssets> {
-    error("Nenhum BrandAssets provido. Envolva a UI em AppTheme { }.")
-}
+val LocalBrandAssets =
+    staticCompositionLocalOf<BrandAssets> {
+        error("Nenhum BrandAssets provido. Envolva a UI em AppTheme { }.")
+    }

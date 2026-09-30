@@ -6,10 +6,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import br.com.irede.pontoeletronico.ui.themes.brand.BrandAssets
+import br.com.irede.pontoeletronico.ui.themes.brand.LocalBrandAssets
 import br.com.irede.pontoeletronico.ui.themes.brand.brandAssets
 import br.com.irede.pontoeletronico.ui.themes.brand.brandColors
 import br.com.irede.pontoeletronico.ui.themes.brand.brandType
-import br.com.irede.pontoeletronico.ui.themes.tokens.LocalBrandAssets
 import br.com.irede.pontoeletronico.ui.themes.tokens.LocalSemanticColors
 import br.com.irede.pontoeletronico.ui.themes.tokens.LocalShapes
 import br.com.irede.pontoeletronico.ui.themes.tokens.LocalTypography
@@ -53,16 +53,17 @@ fun AppTheme(
     assets: BrandAssets = brandAssets,
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = lightColorScheme(
-        primary = colors.primary,
-        onPrimary = colors.onPrimary,
-        background = colors.background,
-        onBackground = colors.onBackground,
-        surface = colors.surface,
-        onSurface = colors.onSurface,
-        error = colors.error,
-        onError = colors.onError,
-    )
+    val colorScheme =
+        lightColorScheme(
+            primary = colors.primary,
+            onPrimary = colors.onPrimary,
+            background = colors.background,
+            onBackground = colors.onBackground,
+            surface = colors.surface,
+            onSurface = colors.onSurface,
+            error = colors.error,
+            onError = colors.onError,
+        )
     CompositionLocalProvider(
         LocalSemanticColors provides colors,
         LocalTypography provides typography,

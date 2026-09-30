@@ -21,6 +21,7 @@ data class SemanticColors(
     val onError: Color,
 )
 
-val LocalSemanticColors = staticCompositionLocalOf<SemanticColors> {
-    error("Nenhum SemanticColors provido. Envolva a UI em AppTheme { }.")
-}
+val LocalSemanticColors =
+    staticCompositionLocalOf<SemanticColors> {
+        error("Nenhum SemanticColors provido. Envolva a UI em AppTheme { }.")
+    }

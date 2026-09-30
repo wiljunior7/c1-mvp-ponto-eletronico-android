@@ -15,12 +15,14 @@ data class Shapes(
 )
 
 /** Default do sistema; a marca pode sobrescrever se quiser. */
-val defaultShapes = Shapes(
-    small = RoundedCornerShape(4.dp),
-    medium = RoundedCornerShape(8.dp),
-    large = RoundedCornerShape(16.dp),
-)
+val defaultShapes =
+    Shapes(
+        small = RoundedCornerShape(4.dp),
+        medium = RoundedCornerShape(8.dp),
+        large = RoundedCornerShape(16.dp),
+    )
 
-val LocalShapes = staticCompositionLocalOf<Shapes> {
-    error("Nenhum Shapes provido. Envolva a UI em AppTheme { }.")
-}
+val LocalShapes =
+    staticCompositionLocalOf<Shapes> {
+        error("Nenhum Shapes provido. Envolva a UI em AppTheme { }.")
+    }

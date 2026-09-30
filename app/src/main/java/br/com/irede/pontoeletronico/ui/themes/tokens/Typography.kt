@@ -16,6 +16,7 @@ data class Typography(
     val legenda: TextStyle,
 )
 
-val LocalTypography = staticCompositionLocalOf<Typography> {
-    error("Nenhum Typography provido. Envolva a UI em AppTheme { }.")
-}
+val LocalTypography =
+    staticCompositionLocalOf<Typography> {
+        error("Nenhum Typography provido. Envolva a UI em AppTheme { }.")
+    }

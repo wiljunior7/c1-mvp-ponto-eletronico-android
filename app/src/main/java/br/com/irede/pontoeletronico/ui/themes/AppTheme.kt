@@ -12,15 +12,18 @@ import br.com.irede.pontoeletronico.ui.themes.brand.brandColors
 import br.com.irede.pontoeletronico.ui.themes.brand.brandType
 import br.com.irede.pontoeletronico.ui.themes.tokens.LocalSemanticColors
 import br.com.irede.pontoeletronico.ui.themes.tokens.LocalShapes
+import br.com.irede.pontoeletronico.ui.themes.tokens.LocalSpacing
 import br.com.irede.pontoeletronico.ui.themes.tokens.LocalTypography
 import br.com.irede.pontoeletronico.ui.themes.tokens.SemanticColors
 import br.com.irede.pontoeletronico.ui.themes.tokens.Shapes
+import br.com.irede.pontoeletronico.ui.themes.tokens.Spacing
 import br.com.irede.pontoeletronico.ui.themes.tokens.Typography
 import br.com.irede.pontoeletronico.ui.themes.tokens.defaultShapes
+import br.com.irede.pontoeletronico.ui.themes.tokens.defaultSpacing
 
 /**
  * Ponto UNICO de leitura do tema. Componentes usam AppTheme.colors,
- * AppTheme.typography, AppTheme.shapes, AppTheme.assets -- nunca
+ * AppTheme.typography, AppTheme.shapes, AppTheme.spacing, AppTheme.assets -- nunca
  * importam de brand/ nem usam valor literal.
  */
 object AppTheme {
@@ -39,6 +42,11 @@ object AppTheme {
         @ReadOnlyComposable
         get() = LocalShapes.current
 
+    val spacing: Spacing
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalSpacing.current
+
     val assets: BrandAssets
         @Composable
         @ReadOnlyComposable
@@ -50,6 +58,7 @@ fun AppTheme(
     colors: SemanticColors = brandColors,
     typography: Typography = brandType,
     shapes: Shapes = defaultShapes,
+    spacing: Spacing = defaultSpacing,
     assets: BrandAssets = brandAssets,
     content: @Composable () -> Unit,
 ) {
@@ -68,6 +77,7 @@ fun AppTheme(
         LocalSemanticColors provides colors,
         LocalTypography provides typography,
         LocalShapes provides shapes,
+        LocalSpacing provides spacing,
         LocalBrandAssets provides assets,
     ) {
         MaterialTheme(

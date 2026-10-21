@@ -19,7 +19,7 @@ import br.com.irede.pontoeletronico.ui.themes.AppTheme
  * Componente de Texto
  */
 @Composable
-fun TextFieldComponent(
+fun AppTextField(
     state: TextFieldState,
     label: String,
     placeholder: String,
@@ -54,9 +54,9 @@ fun TextInputsPreview() {
             modifier = Modifier.padding(AppTheme.spacing.md),
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.xs),
         ) {
-            TextFieldComponent(emailState, "Email", "MeuEmail@email.com", false, false)
-            TextFieldComponent(emailState, "Erro", "Campo com erro", true, false)
-            TextFieldComponent(passwordState, "Senha", "MinhaSenha123", false, true)
+            AppTextField(emailState, "Email", "MeuEmail@email.com", false, false)
+            AppTextField(emailState, "Erro", "Campo com erro", true, false)
+            AppTextField(passwordState, "Senha", "MinhaSenha123", false, true)
         }
     }
 }

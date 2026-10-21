@@ -12,11 +12,13 @@ import androidx.compose.ui.text.TextStyle
 data class Typography(
     val titulo1: TextStyle,
     val titulo2: TextStyle,
-    val corpo: TextStyle,
+    val titulo3: TextStyle,
+    val texto: TextStyle,
     val legenda: TextStyle,
+    val hora: TextStyle,
 )
 
 val LocalTypography =
     staticCompositionLocalOf<Typography> {
-        error("Nenhum Typography provido. Envolva a UI em AppTheme { }.")
+        error("Nenhum Typography provido. Envolva a UI em AppTheme { }..")
     }

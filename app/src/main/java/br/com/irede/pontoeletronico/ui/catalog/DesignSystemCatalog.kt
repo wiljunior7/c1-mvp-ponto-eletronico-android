@@ -44,7 +44,7 @@ fun DesignSystemCatalog() {
         ) {
             Text(text = "Cores", style = AppTheme.typography.titulo1)
             Text(
-                style = AppTheme.typography.corpo,
+                style = AppTheme.typography.texto,
                 text = "Paleta primitiva e tokens semânticos consolidados a partir dos preenchimentos e contornos recorrentes.",
             )
 
@@ -128,12 +128,12 @@ fun DesignSystemCatalog() {
         ) {
             Text(text = "Tipografia", style = AppTheme.typography.titulo1)
             Text(
-                style = AppTheme.typography.corpo,
+                style = AppTheme.typography.texto,
                 text = "Escala Roboto organizada por função, preservando os pesos e tamanhos dominantes das telas.",
             )
             Row { Text(text = "Titulo 1 - Capacita Brasil.", style = AppTheme.typography.titulo1) }
             Row { Text(text = "Titulo 2 - Capacita Brasil Ponto Eletrônico.", style = AppTheme.typography.titulo2) }
-            Row { Text(text = "Corpo - Capacita Brasil Ponto Eletrônico Desevolvimento Android.", style = AppTheme.typography.corpo) }
+            Row { Text(text = "Corpo - Capacita Brasil Ponto Eletrônico Desevolvimento Android.", style = AppTheme.typography.texto) }
             Row {
                 Text(
                     text = "Legenda - Capacita Brasil Ponto Eletrônico Desevolvimento Android MVP 5.",
@@ -149,7 +149,7 @@ fun DesignSystemCatalog() {
             Text(text = "Forma e contorno", style = AppTheme.typography.titulo1)
             Text(
                 text = "Raios e espessuras recorrentes em campos, cartões, botões, modais e estados ativos.",
-                style = AppTheme.typography.corpo,
+                style = AppTheme.typography.texto,
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -199,7 +199,7 @@ fun DesignSystemCatalog() {
             Text(text = "Espaçamento", style = AppTheme.typography.titulo1)
             Text(
                 text = "Escala consolidada para gaps, paddings e ritmo entre elementos. Base principal de 4 px.",
-                style = AppTheme.typography.corpo,
+                style = AppTheme.typography.texto,
             )
 
             Row(

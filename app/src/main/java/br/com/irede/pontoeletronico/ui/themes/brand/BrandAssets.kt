@@ -12,6 +12,7 @@ import br.com.irede.pontoeletronico.R
 @Immutable
 data class BrandAssets(
     @param:DrawableRes val logo: Int,
+    @param:DrawableRes val iconeHistorico: Int,
 )
 
 val brandAssets =
@@ -19,6 +20,7 @@ val brandAssets =
         // TODO(brand): placeholder. Trocar por R.drawable.<logo_real> quando o
         //  logo oficial da marca for adicionado em res/drawable.
         logo = R.mipmap.ic_launcher,
+        iconeHistorico = R.drawable.ic_clock_4421068,
     )
 
 val LocalBrandAssets =

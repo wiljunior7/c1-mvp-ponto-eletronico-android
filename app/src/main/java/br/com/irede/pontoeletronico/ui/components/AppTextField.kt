@@ -27,14 +27,14 @@ import br.com.irede.pontoeletronico.ui.themes.AppTheme
 /**
  * Campo de texto do design system, com cores/forma lidas do AppTheme.
  *
- * Variacao padrao: digitacao normal. O tipo de teclado e configuravel pelo
- * parametro [keyboardType] (ex.: KeyboardType.Email, KeyboardType.Number).
+ * Sem label flutuante: mostra apenas o [placeholder] (o rotulo acima do campo,
+ * quando houver, fica a cargo da tela, como no Figma). O tipo de teclado e
+ * configuravel por [keyboardType] (ex.: KeyboardType.Email, KeyboardType.Number).
  * Para senha, use [AppPasswordField].
  */
 @Composable
 fun AppTextField(
     state: TextFieldState,
-    label: String,
     placeholder: String,
     modifier: Modifier = Modifier,
     error: Boolean = false,
@@ -42,7 +42,6 @@ fun AppTextField(
 ) {
     OutlinedTextField(
         state = state,
-        label = { Text(label) },
         placeholder = { Text(placeholder) },
         isError = error,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
@@ -54,13 +53,13 @@ fun AppTextField(
 
 /**
  * Variacao de senha: oculta o texto por padrao e expoe um botao
- * "Mostrar"/"Ocultar" para revelar o conteudo. O teclado tambem e configuravel
- * via [keyboardType] (ex.: KeyboardType.NumberPassword para PIN).
+ * "Mostrar"/"Ocultar" para revelar o conteudo. Tambem sem label flutuante.
+ * O teclado e configuravel via [keyboardType] (ex.: KeyboardType.NumberPassword
+ * para PIN).
  */
 @Composable
 fun AppPasswordField(
     state: TextFieldState,
-    label: String,
     placeholder: String,
     modifier: Modifier = Modifier,
     error: Boolean = false,
@@ -69,7 +68,6 @@ fun AppPasswordField(
     var revelada by rememberSaveable { mutableStateOf(false) }
     OutlinedSecureTextField(
         state = state,
-        label = { Text(label) },
         placeholder = { Text(placeholder) },
         isError = error,
         textObfuscationMode =
@@ -101,7 +99,8 @@ private fun appTextFieldColors() =
 @Preview(showBackground = true)
 @Composable
 private fun AppTextFieldPreview() {
-    val nomeState = rememberTextFieldState()
+    val textoState = rememberTextFieldState()
+    val emailState = rememberTextFieldState()
     val erroState = rememberTextFieldState()
     val senhaState = rememberTextFieldState()
     val pinState = rememberTextFieldState()
@@ -111,26 +110,18 @@ private fun AppTextFieldPreview() {
             modifier = Modifier.padding(AppTheme.spacing.md),
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.sm),
         ) {
-            // Texto simples: usa o teclado padrao (KeyboardType.Text).
+            // Texto corrido: teclado padrao.
+            AppTextField(state = textoState, placeholder = "Texto corrido")
+            // Email: mesmo campo, so muda o teclado.
             AppTextField(
-                state = nomeState,
-                label = "Nome",
-                placeholder = "Seu nome completo",
+                state = emailState,
+                placeholder = "Digite seu email",
+                keyboardType = KeyboardType.Email,
             )
-            AppTextField(
-                state = erroState,
-                label = "Erro",
-                placeholder = "Campo com erro",
-                error = true,
-            )
-            AppPasswordField(
-                state = senhaState,
-                label = "Senha",
-                placeholder = "MinhaSenha123",
-            )
+            AppTextField(state = erroState, placeholder = "Campo com erro", error = true)
+            AppPasswordField(state = senhaState, placeholder = "Digite sua senha")
             AppPasswordField(
                 state = pinState,
-                label = "PIN",
                 placeholder = "0000",
                 keyboardType = KeyboardType.NumberPassword,
             )

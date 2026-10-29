@@ -115,8 +115,6 @@ fun ItemRegistro(
                 contentColor = AppTheme.colors.onSurface,
             ),
         border = BorderStroke(2.dp, AppTheme.colors.onSurface.copy(alpha = 0.12f)),
-
-
     ) {
         Row(
             modifier =

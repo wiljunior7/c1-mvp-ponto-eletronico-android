@@ -10,14 +10,17 @@ import br.com.irede.pontoeletronico.ui.themes.brand.LocalBrandAssets
 import br.com.irede.pontoeletronico.ui.themes.brand.brandAssets
 import br.com.irede.pontoeletronico.ui.themes.brand.brandColors
 import br.com.irede.pontoeletronico.ui.themes.brand.brandType
+import br.com.irede.pontoeletronico.ui.themes.tokens.LocalRadius
 import br.com.irede.pontoeletronico.ui.themes.tokens.LocalSemanticColors
 import br.com.irede.pontoeletronico.ui.themes.tokens.LocalShapes
 import br.com.irede.pontoeletronico.ui.themes.tokens.LocalSpacing
 import br.com.irede.pontoeletronico.ui.themes.tokens.LocalTypography
+import br.com.irede.pontoeletronico.ui.themes.tokens.Radius
 import br.com.irede.pontoeletronico.ui.themes.tokens.SemanticColors
 import br.com.irede.pontoeletronico.ui.themes.tokens.Shapes
 import br.com.irede.pontoeletronico.ui.themes.tokens.Spacing
 import br.com.irede.pontoeletronico.ui.themes.tokens.Typography
+import br.com.irede.pontoeletronico.ui.themes.tokens.defaultRadius
 import br.com.irede.pontoeletronico.ui.themes.tokens.defaultShapes
 import br.com.irede.pontoeletronico.ui.themes.tokens.defaultSpacing
 
@@ -47,6 +50,11 @@ object AppTheme {
         @ReadOnlyComposable
         get() = LocalSpacing.current
 
+    val radius: Radius
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalRadius.current
+
     val assets: BrandAssets
         @Composable
         @ReadOnlyComposable
@@ -59,6 +67,7 @@ fun AppTheme(
     typography: Typography = brandType,
     shapes: Shapes = defaultShapes,
     spacing: Spacing = defaultSpacing,
+    radius: Radius = defaultRadius,
     assets: BrandAssets = brandAssets,
     content: @Composable () -> Unit,
 ) {
@@ -66,6 +75,7 @@ fun AppTheme(
         lightColorScheme(
             primary = colors.primary,
             onPrimary = colors.onPrimary,
+            secondary = colors.secondary,
             background = colors.background,
             onBackground = colors.onBackground,
             surface = colors.surface,
@@ -78,6 +88,7 @@ fun AppTheme(
         LocalTypography provides typography,
         LocalShapes provides shapes,
         LocalSpacing provides spacing,
+        LocalRadius provides radius,
         LocalBrandAssets provides assets,
     ) {
         MaterialTheme(

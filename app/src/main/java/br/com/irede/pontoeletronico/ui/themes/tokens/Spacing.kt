@@ -6,7 +6,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * Escala de espaçamento (gaps, paddings e ritmo visual entre elementos).
+ * CONTRATO de espacamento: escala de gaps, paddings e ritmo visual.
+ * Valores baseados na escala de spacing do Figma (MVP Ponto Eletronico).
  */
 @Immutable
 data class Spacing(
@@ -26,6 +27,7 @@ data class Spacing(
     val xl: Dp = spacing32,
 )
 
+/** Default do sistema; a marca pode sobrescrever se quiser. */
 val defaultSpacing = Spacing()
 
 val LocalSpacing =

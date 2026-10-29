@@ -66,6 +66,7 @@ fun AppTheme(
         lightColorScheme(
             primary = colors.primary,
             onPrimary = colors.onPrimary,
+            secondary = colors.secondary,
             background = colors.background,
             onBackground = colors.onBackground,
             surface = colors.surface,

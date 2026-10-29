@@ -19,6 +19,13 @@ data class SemanticColors(
     val onSurface: Color,
     val error: Color,
     val onError: Color,
+    // Papeis adicionados na sincronizacao com o Figma.
+    val secondary: Color,
+    val surfaceVariant: Color,
+    val onSurfaceVariant: Color,
+    val outline: Color,
+    val outlineBrand: Color,
+    val success: Color,
 )
 
 val LocalSemanticColors =

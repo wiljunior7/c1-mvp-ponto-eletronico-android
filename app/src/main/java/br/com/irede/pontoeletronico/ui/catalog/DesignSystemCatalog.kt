@@ -194,7 +194,6 @@ fun DesignSystemCatalog() {
                 Text(text = "large")
             }
         }
-        // TROCAR PELA CHAVE DE ESPAÇAMENTO CORRETA QUANDO O ARQUIVO FOR CRIADO
         Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(20.dp)) {
             Text(text = "Espaçamento", style = AppTheme.typography.titulo1)
             Text(
@@ -209,7 +208,7 @@ fun DesignSystemCatalog() {
             ) {
                 Text(text = "spacing/2")
                 Text(text = "2px")
-                Box(modifier = Modifier.height(10.dp).width(2.dp).background(AppTheme.colors.primary)) {}
+                Box(modifier = Modifier.height(10.dp).width(AppTheme.spacing.spacing2).background(AppTheme.colors.primary)) {}
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -218,7 +217,7 @@ fun DesignSystemCatalog() {
             ) {
                 Text(text = "spacing/4")
                 Text(text = "4px")
-                Box(modifier = Modifier.height(10.dp).width(4.dp).background(AppTheme.colors.primary)) {}
+                Box(modifier = Modifier.height(10.dp).width(AppTheme.spacing.spacing4).background(AppTheme.colors.primary)) {}
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -227,7 +226,7 @@ fun DesignSystemCatalog() {
             ) {
                 Text(text = "spacing/8")
                 Text(text = "8px")
-                Box(modifier = Modifier.height(10.dp).width(8.dp).background(AppTheme.colors.primary)) {}
+                Box(modifier = Modifier.height(10.dp).width(AppTheme.spacing.spacing8).background(AppTheme.colors.primary)) {}
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -236,7 +235,16 @@ fun DesignSystemCatalog() {
             ) {
                 Text(text = "spacing/12")
                 Text(text = "12px")
-                Box(modifier = Modifier.height(10.dp).width(16.dp).background(AppTheme.colors.primary)) {}
+                Box(modifier = Modifier.height(10.dp).width(AppTheme.spacing.spacing12).background(AppTheme.colors.primary)) {}
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(text = "spacing/16")
+                Text(text = "16px")
+                Box(modifier = Modifier.height(10.dp).width(AppTheme.spacing.spacing16).background(AppTheme.colors.primary)) {}
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -245,7 +253,7 @@ fun DesignSystemCatalog() {
             ) {
                 Text(text = "spacing/20")
                 Text(text = "20px")
-                Box(modifier = Modifier.height(10.dp).width(20.dp).background(AppTheme.colors.primary)) {}
+                Box(modifier = Modifier.height(10.dp).width(AppTheme.spacing.spacing20).background(AppTheme.colors.primary)) {}
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -254,7 +262,7 @@ fun DesignSystemCatalog() {
             ) {
                 Text(text = "spacing/24")
                 Text(text = "24px")
-                Box(modifier = Modifier.height(10.dp).width(24.dp).background(AppTheme.colors.primary)) {}
+                Box(modifier = Modifier.height(10.dp).width(AppTheme.spacing.spacing24).background(AppTheme.colors.primary)) {}
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -263,7 +271,7 @@ fun DesignSystemCatalog() {
             ) {
                 Text(text = "spacing/32")
                 Text(text = "32px")
-                Box(modifier = Modifier.height(10.dp).width(32.dp).background(AppTheme.colors.primary)) {}
+                Box(modifier = Modifier.height(10.dp).width(AppTheme.spacing.spacing32).background(AppTheme.colors.primary)) {}
             }
         }
     }

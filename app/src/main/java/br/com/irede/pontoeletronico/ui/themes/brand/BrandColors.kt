@@ -15,6 +15,11 @@ val brandColors =
         onBackground = Color(0xFF1A1C1E),
         surface = Color(0xFFFFFFFF),
         onSurface = Color(0xFF1A1C1E),
-        error = Color(0xFFBA1A1A),
+        error = Color(0xFFE51C23),
         onError = Color(0xFFFFFFFF),
+        errorContainer = Color(0xFFFFEAEA),
+        success = Color(0xFF13A10E),
+        successContainer = Color(0xFFE6F9E6),
+        warning = Color(0xFFE65100),
+        warningContainer = Color(0xFFFFF3E0),
     )

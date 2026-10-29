@@ -6,24 +6,27 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * espaçamento:em grid 4/8dp.
+ * Escala de espaçamento (gaps, paddings e ritmo visual entre elementos).
  */
+@Immutable
 data class Spacing(
-    val xs: Dp,
-    val sm: Dp,
-    val md: Dp,
-    val lg: Dp,
-    val xl: Dp,
+    val spacing2: Dp = 2.dp,
+    val spacing4: Dp = 4.dp,
+    val spacing8: Dp = 8.dp,
+    val spacing12: Dp = 12.dp,
+    val spacing16: Dp = 16.dp,
+    val spacing20: Dp = 20.dp,
+    val spacing24: Dp = 24.dp,
+    val spacing32: Dp = 32.dp,
+    // Aliases para compatibilidade
+    val xs: Dp = spacing4,
+    val sm: Dp = spacing8,
+    val md: Dp = spacing16,
+    val lg: Dp = spacing24,
+    val xl: Dp = spacing32,
 )
 
-val defaultSpacing =
-    Spacing(
-        xs = 4.dp,
-        sm = 8.dp,
-        md = 16.dp,
-        lg = 24.dp,
-        xl = 32.dp,
-    )
+val defaultSpacing = Spacing()
 
 val LocalSpacing =
     staticCompositionLocalOf<Spacing> {

@@ -101,7 +101,7 @@ private fun appTextFieldColors() =
 @Preview(showBackground = true)
 @Composable
 private fun AppTextFieldPreview() {
-    val emailState = rememberTextFieldState()
+    val nomeState = rememberTextFieldState()
     val erroState = rememberTextFieldState()
     val senhaState = rememberTextFieldState()
     val pinState = rememberTextFieldState()
@@ -111,11 +111,11 @@ private fun AppTextFieldPreview() {
             modifier = Modifier.padding(AppTheme.spacing.md),
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.sm),
         ) {
+            // Texto simples: usa o teclado padrao (KeyboardType.Text).
             AppTextField(
-                state = emailState,
-                label = "Email",
-                placeholder = "MeuEmail@email.com",
-                keyboardType = KeyboardType.Email,
+                state = nomeState,
+                label = "Nome",
+                placeholder = "Seu nome completo",
             )
             AppTextField(
                 state = erroState,

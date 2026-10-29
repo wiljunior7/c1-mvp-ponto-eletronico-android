@@ -1,4 +1,4 @@
-package br.com.irede.pontoeletronico.ui.navigation
+package br.com.irede.pontoeletronico.navigation
 
 /**
  * Rotas de navegacao do app, centralizadas para evitar strings soltas.

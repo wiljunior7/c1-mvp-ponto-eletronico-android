@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import br.com.irede.pontoeletronico.ui.navigation.AppNavHost
+import br.com.irede.pontoeletronico.navigation.AppNavHost
 import br.com.irede.pontoeletronico.ui.themes.AppTheme
 
 class MainActivity : ComponentActivity() {

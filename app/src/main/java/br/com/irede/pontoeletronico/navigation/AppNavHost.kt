@@ -1,4 +1,4 @@
-package br.com.irede.pontoeletronico.ui.navigation
+package br.com.irede.pontoeletronico.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController

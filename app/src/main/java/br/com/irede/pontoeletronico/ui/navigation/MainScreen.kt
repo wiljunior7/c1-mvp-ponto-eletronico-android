@@ -1,0 +1,72 @@
+package br.com.irede.pontoeletronico.ui.navigation
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import br.com.irede.pontoeletronico.ui.components.AppBottomBar
+import br.com.irede.pontoeletronico.ui.components.Destination
+import br.com.irede.pontoeletronico.ui.screens.dia.DiaScreen
+import br.com.irede.pontoeletronico.ui.screens.dia.RegistroPontoScreen
+import br.com.irede.pontoeletronico.ui.screens.historico.HistoricoDetalheScreen
+import br.com.irede.pontoeletronico.ui.screens.historico.HistoricoScreen
+import br.com.irede.pontoeletronico.ui.screens.perfil.PerfilScreen
+
+/**
+ * App principal: Scaffold com a bottom bar nativa e um NavHost proprio para as
+ * abas (Dia / Historico / Perfil) e suas telas de detalhe. A bottom bar e
+ * dirigida pela rota atual deste NavController.
+ */
+@Composable
+fun MainScreen(modifier: Modifier = Modifier) {
+    val tabController = rememberNavController()
+    val backStackEntry by tabController.currentBackStackEntryAsState()
+    val rotaAtual = backStackEntry?.destination?.route
+    val abaSelecionada =
+        Destination.entries.firstOrNull { it.route == rotaAtual } ?: Destination.Dia
+
+    Scaffold(
+        modifier = modifier,
+        bottomBar = {
+            AppBottomBar(
+                selected = abaSelecionada,
+                onSelect = { destino ->
+                    tabController.navigate(destino.route) {
+                        // Mantem uma unica copia de cada aba e preserva o estado ao alternar.
+                        popUpTo(tabController.graph.findStartDestination().id) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+            )
+        },
+    ) { innerPadding ->
+        NavHost(
+            navController = tabController,
+            startDestination = Destination.Dia.route,
+            modifier = Modifier.padding(innerPadding),
+        ) {
+            composable(Destination.Dia.route) {
+                DiaScreen(onRegistroPonto = { tabController.navigate(Routes.REGISTRO_PONTO) })
+            }
+            composable(Routes.REGISTRO_PONTO) {
+                RegistroPontoScreen(onVoltar = { tabController.popBackStack() })
+            }
+            composable(Destination.Historico.route) {
+                HistoricoScreen(onDetalhe = { tabController.navigate(Routes.HISTORICO_DETALHE) })
+            }
+            composable(Routes.HISTORICO_DETALHE) {
+                HistoricoDetalheScreen(onVoltar = { tabController.popBackStack() })
+            }
+            composable(Destination.Perfil.route) {
+                PerfilScreen()
+            }
+        }
+    }
+}

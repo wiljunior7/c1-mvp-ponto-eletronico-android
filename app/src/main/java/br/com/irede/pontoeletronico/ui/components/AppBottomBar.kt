@@ -28,10 +28,11 @@ import br.com.irede.pontoeletronico.ui.themes.AppTheme
 enum class Destination(
     val label: String,
     val icon: ImageVector,
+    val route: String,
 ) {
-    Dia("Dia", Icons.Default.CalendarMonth),
-    Historico("Histórico", Icons.AutoMirrored.Filled.ReceiptLong),
-    Perfil("Perfil", Icons.Default.Person),
+    Dia("Dia", Icons.Default.CalendarMonth, "dia"),
+    Historico("Histórico", Icons.AutoMirrored.Filled.ReceiptLong, "historico"),
+    Perfil("Perfil", Icons.Default.Person, "perfil"),
 }
 
 /**

@@ -12,8 +12,15 @@ import br.com.irede.pontoeletronico.ui.themes.tokens.Typography
  */
 val brandType =
     Typography(
-        titulo1 = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold),
-        titulo2 = TextStyle(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
-        corpo = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Normal),
-        legenda = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Normal),
+        titulo1 = TextStyle(fontWeight = FontWeight.Medium, fontSize = 22.sp),
+        titulo2 = TextStyle(fontWeight = FontWeight.Medium, fontSize = 19.sp),
+        titulo3 = TextStyle(fontWeight = FontWeight.Medium, fontSize = 16.sp),
+        texto = TextStyle(fontWeight = FontWeight.Normal, fontSize = 15.sp),
+        legenda = TextStyle(fontWeight = FontWeight.Normal, fontSize = 13.sp),
+        hora =
+            TextStyle(
+                fontWeight = FontWeight.Bold,
+                fontSize = 30.sp,
+                fontFeatureSettings = "tnum", // dígitos de largura fixa.
+            ),
     )

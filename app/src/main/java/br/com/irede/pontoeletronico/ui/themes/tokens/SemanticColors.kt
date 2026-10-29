@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.Color
 
 /**
  * CONTRATO de cor (o "encaixe"): apenas papeis semanticos, sem valor
- * concreto. NAO se mexe aqui. A paleta real vive em brand/brandColors.
+ * concreto. A paleta real vive em brand/brandColors.
  * Componentes leem via AppTheme.colors, nunca uma Color literal.
  */
 @Immutable
@@ -25,7 +25,12 @@ data class SemanticColors(
     val onSurfaceVariant: Color,
     val outline: Color,
     val outlineBrand: Color,
+    // Papeis de feedback com container.
+    val errorContainer: Color,
     val success: Color,
+    val successContainer: Color,
+    val warning: Color,
+    val warningContainer: Color,
 )
 
 val LocalSemanticColors =

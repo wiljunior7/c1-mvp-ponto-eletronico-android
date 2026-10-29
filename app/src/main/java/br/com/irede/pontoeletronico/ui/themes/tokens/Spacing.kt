@@ -19,6 +19,12 @@ data class Spacing(
     val spacing20: Dp = 20.dp,
     val spacing24: Dp = 24.dp,
     val spacing32: Dp = 32.dp,
+    // Aliases para compatibilidade
+    val xs: Dp = spacing4,
+    val sm: Dp = spacing8,
+    val md: Dp = spacing16,
+    val lg: Dp = spacing24,
+    val xl: Dp = spacing32,
 )
 
 /** Default do sistema; a marca pode sobrescrever se quiser. */

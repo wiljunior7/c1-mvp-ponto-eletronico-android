@@ -1,5 +1,6 @@
 package br.com.irede.pontoeletronico.ui.themes.brand
 
+import androidx.compose.ui.graphics.Color
 import br.com.irede.pontoeletronico.ui.themes.tokens.SemanticColors
 
 /**
@@ -23,4 +24,9 @@ val brandColors =
         outline = BrandPalette.neutral500,
         outlineBrand = BrandPalette.purple600,
         success = BrandPalette.green500,
+        // Roles de feedback com container (sem token direto no Figma ainda).
+        errorContainer = Color(0xFFFFEAEA),
+        successContainer = Color(0xFFE6F9E6),
+        warning = Color(0xFFE65100),
+        warningContainer = Color(0xFFFFF3E0),
     )

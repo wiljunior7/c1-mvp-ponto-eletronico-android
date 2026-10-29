@@ -26,7 +26,7 @@ import br.com.irede.pontoeletronico.ui.themes.tokens.defaultSpacing
 
 /**
  * Ponto UNICO de leitura do tema. Componentes usam AppTheme.colors,
- * AppTheme.typography, AppTheme.shapes, AppTheme.assets -- nunca
+ * AppTheme.typography, AppTheme.shapes, AppTheme.spacing, AppTheme.assets -- nunca
  * importam de brand/ nem usam valor literal.
  */
 object AppTheme {

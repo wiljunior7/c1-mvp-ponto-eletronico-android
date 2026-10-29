@@ -13,7 +13,10 @@ import androidx.navigation.compose.rememberNavController
 import br.com.irede.pontoeletronico.ui.components.AppBottomBar
 import br.com.irede.pontoeletronico.ui.components.Destination
 import br.com.irede.pontoeletronico.ui.screens.dia.DiaScreen
+import br.com.irede.pontoeletronico.ui.screens.dia.PontoRegistradoScreen
+import br.com.irede.pontoeletronico.ui.screens.dia.RegistroFalhouScreen
 import br.com.irede.pontoeletronico.ui.screens.dia.RegistroPontoScreen
+import br.com.irede.pontoeletronico.ui.screens.historico.ContestacaoAnaliseScreen
 import br.com.irede.pontoeletronico.ui.screens.historico.HistoricoDetalheScreen
 import br.com.irede.pontoeletronico.ui.screens.historico.HistoricoScreen
 import br.com.irede.pontoeletronico.ui.screens.perfil.PerfilScreen
@@ -56,13 +59,35 @@ fun MainScreen(modifier: Modifier = Modifier) {
                 DiaScreen(onRegistroPonto = { tabController.navigate(Routes.REGISTRO_PONTO) })
             }
             composable(Routes.REGISTRO_PONTO) {
-                RegistroPontoScreen(onVoltar = { tabController.popBackStack() })
+                RegistroPontoScreen(
+                    onPontoRegistrado = { tabController.navigate(Routes.PONTO_REGISTRADO) },
+                    onRegistroFalhou = { tabController.navigate(Routes.REGISTRO_FALHOU) },
+                    onVoltar = { tabController.popBackStack() },
+                )
+            }
+            composable(Routes.PONTO_REGISTRADO) {
+                PontoRegistradoScreen(
+                    onConcluir = { tabController.popBackStack(Destination.Dia.route, inclusive = false) },
+                )
+            }
+            composable(Routes.REGISTRO_FALHOU) {
+                RegistroFalhouScreen(
+                    onConcluir = { tabController.popBackStack(Destination.Dia.route, inclusive = false) },
+                )
             }
             composable(Destination.Historico.route) {
                 HistoricoScreen(onDetalhe = { tabController.navigate(Routes.HISTORICO_DETALHE) })
             }
             composable(Routes.HISTORICO_DETALHE) {
-                HistoricoDetalheScreen(onVoltar = { tabController.popBackStack() })
+                HistoricoDetalheScreen(
+                    onContestar = { tabController.navigate(Routes.CONTESTACAO_ANALISE) },
+                    onVoltar = { tabController.popBackStack() },
+                )
+            }
+            composable(Routes.CONTESTACAO_ANALISE) {
+                ContestacaoAnaliseScreen(
+                    onConcluir = { tabController.popBackStack(Destination.Historico.route, inclusive = false) },
+                )
             }
             composable(Destination.Perfil.route) {
                 PerfilScreen()

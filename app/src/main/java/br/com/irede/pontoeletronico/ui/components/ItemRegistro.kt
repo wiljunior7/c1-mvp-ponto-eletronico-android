@@ -1,4 +1,4 @@
-package br.com.irede.pontoeletronico.ui.themes.components
+package br.com.irede.pontoeletronico.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas

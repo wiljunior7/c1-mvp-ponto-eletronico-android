@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
@@ -45,7 +46,7 @@ fun AppTextField(
         placeholder = { Text(placeholder) },
         isError = error,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-        shape = AppTheme.shapes.large,
+        shape = RoundedCornerShape(AppTheme.radius.radiusFull),
         colors = appTextFieldColors(),
         modifier = modifier.fillMaxWidth(),
     )
@@ -83,7 +84,7 @@ fun AppPasswordField(
                 )
             }
         },
-        shape = AppTheme.shapes.large,
+        shape = RoundedCornerShape(AppTheme.radius.radiusFull),
         colors = appTextFieldColors(),
         modifier = modifier.fillMaxWidth(),
     )

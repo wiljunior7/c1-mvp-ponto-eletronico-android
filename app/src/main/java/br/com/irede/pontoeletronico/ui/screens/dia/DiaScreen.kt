@@ -5,9 +5,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import br.com.irede.pontoeletronico.domain.model.TipoRegistro
+import br.com.irede.pontoeletronico.ui.components.ItemRegistro
 import br.com.irede.pontoeletronico.ui.components.PrimaryButton
 import br.com.irede.pontoeletronico.ui.components.RegistroSkeleton
 import br.com.irede.pontoeletronico.ui.screens.PlaceholderScreen
+import br.com.irede.pontoeletronico.ui.components.TipoRegistro as TipoRegistroUi
 
 @Composable
 fun DiaScreen(
@@ -22,6 +25,17 @@ fun DiaScreen(
             repeat(QTD_SKELETONS) { RegistroSkeleton() }
         } else {
             PrimaryButton(action = onRegistroPonto, text = "Registrar ponto", enable = true)
+            uiState.registros.forEach { registro ->
+                ItemRegistro(
+                    tipo =
+                        if (registro.tipo == TipoRegistro.ENTRADA) {
+                            TipoRegistroUi.ENTRADA
+                        } else {
+                            TipoRegistroUi.SAIDA
+                        },
+                    horario = registro.horario,
+                )
+            }
         }
     }
 }

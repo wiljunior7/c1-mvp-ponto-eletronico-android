@@ -2,7 +2,9 @@ package br.com.irede.pontoeletronico.ui.screens.dia
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.delay
+import br.com.irede.pontoeletronico.data.repository.RegistroPontoRepositoryFake
+import br.com.irede.pontoeletronico.domain.model.RegistroPonto
+import br.com.irede.pontoeletronico.domain.repository.RegistroPontoRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,24 +16,32 @@ import kotlinx.coroutines.launch
  */
 data class DiaUiState(
     val carregando: Boolean = true,
+    val registros: List<RegistroPonto> = emptyList(),
 )
 
 /**
- * ViewModel da tela Dia (MVVM). Simula um carregamento inicial para exibir o
- * skeleton; aqui depois entra a busca real dos registros do dia no repositorio.
+ * ViewModel da tela Dia (MVVM). Busca os registros do dia no repositorio.
+ *
+ * O construtor sem argumentos usa o fake e serve ao viewModel() do Compose;
+ * o construtor com o repositorio serve a injecao (Hilt) e aos testes.
  */
-class DiaViewModel : ViewModel() {
+class DiaViewModel(
+    private val repository: RegistroPontoRepository,
+) : ViewModel() {
+    constructor() : this(RegistroPontoRepositoryFake())
+
     private val _uiState = MutableStateFlow(DiaUiState())
     val uiState: StateFlow<DiaUiState> = _uiState.asStateFlow()
 
     init {
-        viewModelScope.launch {
-            delay(DURACAO_CARREGAMENTO_SIMULADO)
-            _uiState.update { it.copy(carregando = false) }
-        }
+        carregarRegistros()
     }
 
-    private companion object {
-        const val DURACAO_CARREGAMENTO_SIMULADO = 1500L
+    private fun carregarRegistros() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(carregando = true) }
+            val registros = repository.registrosDoDia()
+            _uiState.update { it.copy(carregando = false, registros = registros) }
+        }
     }
 }

@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -11,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import br.com.irede.pontoeletronico.ui.components.AppDialog
 import br.com.irede.pontoeletronico.ui.components.PrimaryButton
 import br.com.irede.pontoeletronico.ui.components.SeletorTipoRegistro
@@ -22,9 +24,7 @@ import br.com.irede.pontoeletronico.ui.themes.AppTheme
  * destino de navegação fornece a janela/scrim). Mostra a data, a hora atual e
  * o seletor Entrada/Saída, confirmando a batida no botão Registrar.
  *
- * Nesta etapa (junção) a data/hora são de exemplo e o tipo vive em estado
- * local; a hora atual real e a confirmação entram com o ViewModel no próximo
- * commit.
+ * A data e a hora atuais e o tipo selecionado vêm do [RegistroPontoViewModel].
  */
 @Composable
 fun RegistroPontoScreen(
@@ -32,13 +32,14 @@ fun RegistroPontoScreen(
     onRegistroFalhou: () -> Unit,
     onVoltar: () -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: RegistroPontoViewModel = viewModel(),
 ) {
-    var tipo by remember { mutableStateOf(TipoRegistro.ENTRADA) }
+    val uiState by viewModel.uiState.collectAsState()
     RegistroPontoModal(
-        data = DATA_PLACEHOLDER,
-        hora = HORA_PLACEHOLDER,
-        tipoSelecionado = tipo,
-        onSelecionarTipo = { tipo = it },
+        data = uiState.data,
+        hora = uiState.hora,
+        tipoSelecionado = uiState.tipoSelecionado,
+        onSelecionarTipo = viewModel::selecionarTipo,
         onConfirmar = onPontoRegistrado,
         modifier = modifier,
     )

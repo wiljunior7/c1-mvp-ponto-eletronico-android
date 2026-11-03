@@ -5,10 +5,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.window.DialogProperties
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
 import br.com.irede.pontoeletronico.ui.components.AppBottomBar
 import br.com.irede.pontoeletronico.ui.components.Destination
@@ -58,7 +60,10 @@ fun MainScreen(modifier: Modifier = Modifier) {
             composable(Destination.Dia.route) {
                 DiaScreen(onRegistroPonto = { tabController.navigate(Routes.REGISTRO_PONTO) })
             }
-            composable(Routes.REGISTRO_PONTO) {
+            dialog(
+                Routes.REGISTRO_PONTO,
+                dialogProperties = DialogProperties(usePlatformDefaultWidth = false),
+            ) {
                 RegistroPontoScreen(
                     onPontoRegistrado = { tabController.navigate(Routes.PONTO_REGISTRADO) },
                     onRegistroFalhou = { tabController.navigate(Routes.REGISTRO_FALHOU) },

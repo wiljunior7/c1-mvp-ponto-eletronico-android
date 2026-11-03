@@ -49,12 +49,12 @@ fun DiaScreen(
     DiaContent(
         carregando = uiState.carregando,
         registros = uiState.registros,
-        mesAno = MES_ANO_PLACEHOLDER,
-        dias = semanaExemplo,
-        diaSelecionadoId = DIA_SELECIONADO_PLACEHOLDER,
-        onDiaSelecionado = {},
-        onMesAnterior = {},
-        onProximoMes = {},
+        mesAno = uiState.mesAno,
+        dias = uiState.dias,
+        diaSelecionadoId = uiState.diaSelecionadoId,
+        onDiaSelecionado = viewModel::selecionarDia,
+        onMesAnterior = viewModel::mesAnterior,
+        onProximoMes = viewModel::proximoMes,
         onRegistroPonto = onRegistroPonto,
         modifier = modifier,
     )

@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Cancel
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -17,6 +20,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import br.com.irede.pontoeletronico.ui.themes.AppTheme
 
 /**
@@ -69,24 +74,117 @@ fun AppDialog(
     }
 }
 
-@Preview(showBackground = true, name = "AppDialog base")
+/**
+ * Variante de sucesso: diálogo com ícone de confirmação e título. Usado no
+ * feedback de ponto registrado. [onConcluir] é disparado ao fechar.
+ */
 @Composable
-private fun AppDialogPreview() {
+fun AppDialogSucesso(
+    onConcluir: () -> Unit,
+    modifier: Modifier = Modifier,
+    titulo: String = "Ponto registrado",
+    descricao: String? = null,
+) {
+    Dialog(
+        onDismissRequest = onConcluir,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        AppDialog(
+            titulo = titulo,
+            modifier = modifier.padding(horizontal = AppTheme.spacing.xl),
+            icone = Icons.Filled.CheckCircle,
+            corIcone = AppTheme.colors.success,
+            conteudo = descricao?.let { texto -> { DialogDescricao(texto) } },
+        )
+    }
+}
+
+/**
+ * Variante de erro: diálogo com ícone de falha, título, descrição e uma ação
+ * de confirmação (ex.: "OK"). Usado quando o registro falha.
+ */
+@Composable
+fun AppDialogErro(
+    onConfirmar: () -> Unit,
+    descricao: String,
+    modifier: Modifier = Modifier,
+    titulo: String = "Registro falhou",
+    textoAcao: String = "OK",
+) {
+    Dialog(
+        onDismissRequest = onConfirmar,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        AppDialog(
+            titulo = titulo,
+            modifier = modifier.padding(horizontal = AppTheme.spacing.xl),
+            icone = Icons.Filled.Cancel,
+            corIcone = AppTheme.colors.error,
+            conteudo = { DialogDescricao(descricao) },
+            acoes = { SecundaryButton(action = onConfirmar, text = textoAcao, enable = true) },
+        )
+    }
+}
+
+/** Texto de apoio padrão (descrição) usado dentro dos diálogos. */
+@Composable
+private fun DialogDescricao(texto: String) {
+    Text(
+        text = texto,
+        style = AppTheme.typography.legenda,
+        color = AppTheme.colors.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+    )
+}
+
+@Preview(showBackground = true, name = "Diálogo - registro")
+@Composable
+private fun AppDialogRegistroPreview() {
     AppTheme {
         AppDialog(
-            titulo = "Título do diálogo",
+            titulo = "Registro de Ponto",
             modifier = Modifier.padding(AppTheme.spacing.lg),
             conteudo = {
                 Text(
-                    text = "Conteúdo de exemplo do diálogo.",
-                    style = AppTheme.typography.texto,
+                    text = "Qua. 14 Abr. 2026",
+                    style = AppTheme.typography.legenda,
                     color = AppTheme.colors.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
+                )
+                Text(
+                    text = "08:30",
+                    style = AppTheme.typography.hora,
+                    color = AppTheme.colors.primary,
                 )
             },
-            acoes = {
-                PrimaryButton(action = {}, text = "Ação", enable = true)
-            },
+            acoes = { PrimaryButton(action = {}, text = "Registrar", enable = true) },
+        )
+    }
+}
+
+@Preview(showBackground = true, name = "Diálogo - sucesso")
+@Composable
+private fun AppDialogSucessoPreview() {
+    AppTheme {
+        AppDialog(
+            titulo = "Ponto registrado",
+            modifier = Modifier.padding(AppTheme.spacing.lg),
+            icone = Icons.Filled.CheckCircle,
+            corIcone = AppTheme.colors.success,
+        )
+    }
+}
+
+@Preview(showBackground = true, name = "Diálogo - erro")
+@Composable
+private fun AppDialogErroPreview() {
+    AppTheme {
+        AppDialog(
+            titulo = "Registro falhou",
+            modifier = Modifier.padding(AppTheme.spacing.lg),
+            icone = Icons.Filled.Cancel,
+            corIcone = AppTheme.colors.error,
+            conteudo = { DialogDescricao("Entre em contato com a empresa para mais detalhes.") },
+            acoes = { SecundaryButton(action = {}, text = "OK", enable = true) },
         )
     }
 }

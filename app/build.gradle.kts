@@ -30,6 +30,8 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+        // Permite usar a API java.time (LocalDate/LocalTime/LocalDateTime) mantendo o minSdk 24.
+        isCoreLibraryDesugaringEnabled = true
     }
     buildFeatures {
         compose = true
@@ -37,6 +39,7 @@ android {
 }
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs) // suporte a java.time no minSdk 24
     implementation("androidx.compose.material:material-icons-extended") // dependencia dos icones
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

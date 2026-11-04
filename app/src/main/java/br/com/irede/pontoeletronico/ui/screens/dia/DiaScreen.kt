@@ -29,6 +29,8 @@ import br.com.irede.pontoeletronico.ui.components.RegistroSkeleton
 import br.com.irede.pontoeletronico.ui.components.RegistrosVazio
 import br.com.irede.pontoeletronico.ui.components.semanaExemplo
 import br.com.irede.pontoeletronico.ui.themes.AppTheme
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import br.com.irede.pontoeletronico.ui.components.TipoRegistro as TipoRegistroUi
 
 /**
@@ -124,7 +126,7 @@ fun DiaContent(
                                     } else {
                                         TipoRegistroUi.SAIDA
                                     },
-                                horario = registro.horario,
+                                horario = registro.dataHora.toLocalTime().format(HORA_FORMATTER),
                             )
                         }
                     }
@@ -152,12 +154,15 @@ private const val QTD_SKELETONS = 3
 private const val MES_ANO_PLACEHOLDER = "Outubro de 2026"
 private const val DIA_SELECIONADO_PLACEHOLDER = "2026-04-15"
 
+// Formata a hora da batida (HH:mm) para exibicao a partir do dataHora do dominio.
+private val HORA_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+
 private val registrosExemplo =
     listOf(
-        RegistroPonto(id = 1, tipo = TipoRegistro.ENTRADA, horario = "08:30"),
-        RegistroPonto(id = 2, tipo = TipoRegistro.SAIDA, horario = "12:00"),
-        RegistroPonto(id = 3, tipo = TipoRegistro.ENTRADA, horario = "13:30"),
-        RegistroPonto(id = 4, tipo = TipoRegistro.SAIDA, horario = "17:30"),
+        RegistroPonto(id = 1, tipo = TipoRegistro.ENTRADA, dataHora = LocalDateTime.of(2026, 4, 15, 8, 30)),
+        RegistroPonto(id = 2, tipo = TipoRegistro.SAIDA, dataHora = LocalDateTime.of(2026, 4, 15, 12, 0)),
+        RegistroPonto(id = 3, tipo = TipoRegistro.ENTRADA, dataHora = LocalDateTime.of(2026, 4, 15, 13, 30)),
+        RegistroPonto(id = 4, tipo = TipoRegistro.SAIDA, dataHora = LocalDateTime.of(2026, 4, 15, 17, 30)),
     )
 
 @Preview(showBackground = true, name = "Dia - com registros")

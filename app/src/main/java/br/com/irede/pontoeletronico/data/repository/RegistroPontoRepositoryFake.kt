@@ -5,6 +5,10 @@ import br.com.irede.pontoeletronico.domain.model.RegistroPonto
 import br.com.irede.pontoeletronico.domain.model.TipoRegistro
 import br.com.irede.pontoeletronico.domain.repository.RegistroPontoRepository
 import kotlinx.coroutines.delay
+import java.time.Duration
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
 
 /**
  * Implementacao FAKE do repositorio de ponto: devolve dados mockados com uma
@@ -14,44 +18,37 @@ import kotlinx.coroutines.delay
 class RegistroPontoRepositoryFake : RegistroPontoRepository {
     override suspend fun registrosDoDia(): List<RegistroPonto> {
         delay(LATENCIA_MOCK)
-        return listOf(
-            RegistroPonto(id = 1, tipo = TipoRegistro.ENTRADA, horario = "08:30"),
-            RegistroPonto(id = 2, tipo = TipoRegistro.SAIDA, horario = "12:00"),
-            RegistroPonto(id = 3, tipo = TipoRegistro.ENTRADA, horario = "13:30"),
-            RegistroPonto(id = 4, tipo = TipoRegistro.SAIDA, horario = "17:30"),
-        )
+        return registrosPadrao(DIA_PADRAO)
     }
 
     override suspend fun historico(): List<RegistroDia> {
         delay(LATENCIA_MOCK)
         return listOf(
-            RegistroDia(
-                data = "Segunda-feira, 14/04/2026",
-                totalTrabalhado = "08h05min",
-                registros = registrosPadrao(),
-            ),
-            RegistroDia(
-                data = "Terça-feira, 15/04/2026",
-                totalTrabalhado = "07h58min",
-                registros = registrosPadrao(),
-            ),
-            RegistroDia(
-                data = "Quarta-feira, 16/04/2026",
-                totalTrabalhado = "08h10min",
-                registros = registrosPadrao(),
-            ),
+            diaMock(LocalDate.of(2026, 4, 14), Duration.ofHours(8).plusMinutes(5)),
+            diaMock(LocalDate.of(2026, 4, 15), Duration.ofHours(7).plusMinutes(58)),
+            diaMock(LocalDate.of(2026, 4, 16), Duration.ofHours(8).plusMinutes(10)),
         )
     }
 
-    private fun registrosPadrao() =
+    private fun diaMock(
+        data: LocalDate,
+        total: Duration,
+    ) = RegistroDia(
+        data = data,
+        totalTrabalhado = total,
+        registros = registrosPadrao(data),
+    )
+
+    private fun registrosPadrao(data: LocalDate) =
         listOf(
-            RegistroPonto(id = 1, tipo = TipoRegistro.ENTRADA, horario = "08:30"),
-            RegistroPonto(id = 2, tipo = TipoRegistro.SAIDA, horario = "12:00"),
-            RegistroPonto(id = 3, tipo = TipoRegistro.ENTRADA, horario = "13:30"),
-            RegistroPonto(id = 4, tipo = TipoRegistro.SAIDA, horario = "17:30"),
+            RegistroPonto(id = 1, tipo = TipoRegistro.ENTRADA, dataHora = data.atTime(LocalTime.of(8, 30))),
+            RegistroPonto(id = 2, tipo = TipoRegistro.SAIDA, dataHora = data.atTime(LocalTime.of(12, 0))),
+            RegistroPonto(id = 3, tipo = TipoRegistro.ENTRADA, dataHora = data.atTime(LocalTime.of(13, 30))),
+            RegistroPonto(id = 4, tipo = TipoRegistro.SAIDA, dataHora = data.atTime(LocalTime.of(17, 30))),
         )
 
     private companion object {
         const val LATENCIA_MOCK = 1500L
+        val DIA_PADRAO: LocalDate = LocalDate.of(2026, 10, 2)
     }
 }

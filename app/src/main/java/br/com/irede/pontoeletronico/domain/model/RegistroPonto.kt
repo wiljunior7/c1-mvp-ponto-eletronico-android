@@ -1,14 +1,16 @@
 package br.com.irede.pontoeletronico.domain.model
 
+import java.time.LocalDateTime
+
 /**
  * Uma batida de ponto do funcionario.
  *
- * Obs: horario esta como String nesta fase de mock. Ao ligar dados reais,
- * migrar para java.time.LocalTime (habilitando core library desugaring para
- * manter o minSdk 24).
+ * [dataHora] e o carimbo (timestamp) do momento da batida. A data e a hora do
+ * prototipo derivam dele: `dataHora.toLocalDate()` e `dataHora.toLocalTime()`.
+ * A formatacao para exibicao (ex.: "08:30") fica na camada de UI.
  */
 data class RegistroPonto(
     val id: Long,
     val tipo: TipoRegistro,
-    val horario: String,
+    val dataHora: LocalDateTime,
 )

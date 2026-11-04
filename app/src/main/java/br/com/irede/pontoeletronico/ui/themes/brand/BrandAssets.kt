@@ -16,10 +16,11 @@ data class BrandAssets(
 )
 
 val brandAssets: BrandAssets
-    get() = BrandAssets(
-        logo = R.drawable.ic_logo,
-        iconeHistorico = R.drawable.ic_clock_4421068,
-    )
+    get() =
+        BrandAssets(
+            logo = R.drawable.ic_logo,
+            iconeHistorico = R.drawable.ic_clock_4421068,
+        )
 
 val LocalBrandAssets =
     staticCompositionLocalOf<BrandAssets> {

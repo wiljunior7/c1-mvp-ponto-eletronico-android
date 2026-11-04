@@ -1,6 +1,8 @@
 package br.com.irede.pontoeletronico.navigation
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -20,6 +22,7 @@ import br.com.irede.pontoeletronico.session.DefaultSessionManager
 import br.com.irede.pontoeletronico.session.SessionManager
 import br.com.irede.pontoeletronico.ui.components.AppBottomBar
 import br.com.irede.pontoeletronico.ui.components.Destination
+import br.com.irede.pontoeletronico.ui.components.PrimaryButton
 import br.com.irede.pontoeletronico.ui.screens.dia.DiaScreen
 import br.com.irede.pontoeletronico.ui.screens.historico.HistoricoScreen
 import br.com.irede.pontoeletronico.ui.screens.perfil.PerfilScreen
@@ -63,11 +66,27 @@ fun AppNavHost(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = "Tela de Login",
-                    style = AppTheme.typography.titulo1,
-                    color = AppTheme.colors.onBackground,
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.md),
+                ) {
+                    Text(
+                        text = "Tela de Login",
+                        style = AppTheme.typography.titulo1,
+                        color = AppTheme.colors.onBackground,
+                    )
+                    // Botao temporario: enquanto nao ha integracao de login (#29/#41),
+                    // navega direto para a tela inicial (MAIN).
+                    PrimaryButton(
+                        action = {
+                            navController.navigate(AppRoutes.MAIN) {
+                                popUpTo(AppRoutes.LOGIN) { inclusive = true }
+                            }
+                        },
+                        text = "Entrar",
+                        enable = true,
+                    )
+                }
             }
         }
 

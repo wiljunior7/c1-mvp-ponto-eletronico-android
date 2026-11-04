@@ -13,7 +13,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             AppTheme {
-                AppNavHost()
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    AppNavHost()
+                }
             }
         }
     }

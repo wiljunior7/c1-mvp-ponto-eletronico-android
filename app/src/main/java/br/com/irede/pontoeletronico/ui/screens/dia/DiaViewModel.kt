@@ -22,6 +22,8 @@ import java.time.temporal.TemporalAdjusters
 data class DiaUiState(
     val carregando: Boolean = true,
     val mesAno: String = "",
+    val ano: Int = 0,
+    val mes: Int = 0,
     val dias: List<DiaCalendario> = emptyList(),
     val diaSelecionadoId: String = "",
     val registros: List<RegistroPonto> = emptyList(),
@@ -81,6 +83,23 @@ class DiaViewModel(
         renderizar(carregando = _uiState.value.carregando)
     }
 
+    /**
+     * Salta para um mes/ano escolhido no filtro. Se for o mes atual, mantem o
+     * dia de hoje selecionado; senao, seleciona o dia 1 daquele mes.
+     */
+    fun irParaMesAno(
+        ano: Int,
+        mes: Int,
+    ) {
+        diaSelecionado =
+            if (ano == hoje.year && mes == hoje.monthValue) {
+                hoje
+            } else {
+                LocalDate.of(ano, mes, 1)
+            }
+        renderizar(carregando = _uiState.value.carregando)
+    }
+
     private fun renderizar(carregando: Boolean) {
         val inicioSemana = diaSelecionado.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
         val dias =
@@ -96,6 +115,8 @@ class DiaViewModel(
             it.copy(
                 carregando = carregando,
                 mesAno = "${MESES[diaSelecionado.monthValue - 1]} de ${diaSelecionado.year}",
+                ano = diaSelecionado.year,
+                mes = diaSelecionado.monthValue,
                 dias = dias,
                 diaSelecionadoId = diaSelecionado.toString(),
                 registros = if (diaSelecionado == hoje) registrosDeHoje else emptyList(),

@@ -16,6 +16,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -27,6 +30,7 @@ import br.com.irede.pontoeletronico.ui.components.DiaCalendario
 import br.com.irede.pontoeletronico.ui.components.ItemRegistro
 import br.com.irede.pontoeletronico.ui.components.RegistroSkeleton
 import br.com.irede.pontoeletronico.ui.components.RegistrosVazio
+import br.com.irede.pontoeletronico.ui.components.SeletorMesAno
 import br.com.irede.pontoeletronico.ui.components.semanaExemplo
 import br.com.irede.pontoeletronico.ui.themes.AppTheme
 import java.time.LocalDateTime
@@ -54,9 +58,12 @@ fun DiaScreen(
         mesAno = uiState.mesAno,
         dias = uiState.dias,
         diaSelecionadoId = uiState.diaSelecionadoId,
+        ano = uiState.ano,
+        mes = uiState.mes,
         onDiaSelecionado = viewModel::selecionarDia,
         onSemanaAnterior = viewModel::semanaAnterior,
         onProximaSemana = viewModel::proximaSemana,
+        onMesAnoSelecionado = viewModel::irParaMesAno,
         onRegistroPonto = onRegistroPonto,
         modifier = modifier,
     )
@@ -73,12 +80,17 @@ fun DiaContent(
     mesAno: String,
     dias: List<DiaCalendario>,
     diaSelecionadoId: String,
+    ano: Int,
+    mes: Int,
     onDiaSelecionado: (String) -> Unit,
     onSemanaAnterior: () -> Unit,
     onProximaSemana: () -> Unit,
+    onMesAnoSelecionado: (ano: Int, mes: Int) -> Unit,
     onRegistroPonto: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var mostrarSeletorMesAno by rememberSaveable { mutableStateOf(false) }
+
     Box(modifier = modifier.fillMaxSize()) {
         Column(
             modifier =
@@ -100,7 +112,20 @@ fun DiaContent(
                 onDiaSelecionado = onDiaSelecionado,
                 onSemanaAnterior = onSemanaAnterior,
                 onProximaSemana = onProximaSemana,
+                onMesAnoClick = { mostrarSeletorMesAno = true },
             )
+
+            if (mostrarSeletorMesAno) {
+                SeletorMesAno(
+                    anoInicial = ano,
+                    mesInicial = mes,
+                    onConfirmar = { anoEscolhido, mesEscolhido ->
+                        mostrarSeletorMesAno = false
+                        onMesAnoSelecionado(anoEscolhido, mesEscolhido)
+                    },
+                    onDismiss = { mostrarSeletorMesAno = false },
+                )
+            }
 
             when {
                 carregando -> {
@@ -175,9 +200,12 @@ private fun DiaContentPreview() {
             mesAno = MES_ANO_PLACEHOLDER,
             dias = semanaExemplo,
             diaSelecionadoId = DIA_SELECIONADO_PLACEHOLDER,
+            ano = 2026,
+            mes = 4,
             onDiaSelecionado = {},
             onSemanaAnterior = {},
             onProximaSemana = {},
+            onMesAnoSelecionado = { _, _ -> },
             onRegistroPonto = {},
         )
     }
@@ -193,9 +221,12 @@ private fun DiaContentVazioPreview() {
             mesAno = MES_ANO_PLACEHOLDER,
             dias = semanaExemplo,
             diaSelecionadoId = DIA_SELECIONADO_PLACEHOLDER,
+            ano = 2026,
+            mes = 4,
             onDiaSelecionado = {},
             onSemanaAnterior = {},
             onProximaSemana = {},
+            onMesAnoSelecionado = { _, _ -> },
             onRegistroPonto = {},
         )
     }

@@ -1,5 +1,6 @@
 package br.com.irede.pontoeletronico.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -43,6 +44,7 @@ fun CalendarioSemana(
     onDiaSelecionado: (String) -> Unit,
     onSemanaAnterior: () -> Unit,
     onProximaSemana: () -> Unit,
+    onMesAnoClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -66,6 +68,7 @@ fun CalendarioSemana(
                 text = mesAno,
                 style = AppTheme.typography.titulo3,
                 color = AppTheme.colors.onBackground,
+                modifier = Modifier.clickable(onClick = onMesAnoClick),
             )
             IconButton(onClick = onProximaSemana) {
                 Icon(
@@ -116,6 +119,7 @@ private fun CalendarioSemanaPreview() {
             onDiaSelecionado = {},
             onSemanaAnterior = {},
             onProximaSemana = {},
+            onMesAnoClick = {},
             modifier = Modifier.padding(AppTheme.spacing.md),
         )
     }

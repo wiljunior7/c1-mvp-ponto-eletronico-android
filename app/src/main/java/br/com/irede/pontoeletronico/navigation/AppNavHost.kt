@@ -2,8 +2,14 @@ package br.com.irede.pontoeletronico.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -13,6 +19,10 @@ import androidx.navigation.compose.rememberNavController
 import br.com.irede.pontoeletronico.session.DefaultSessionManager
 import br.com.irede.pontoeletronico.session.SessionManager
 import br.com.irede.pontoeletronico.ui.components.AppBottomBar
+import br.com.irede.pontoeletronico.ui.components.Destination
+import br.com.irede.pontoeletronico.ui.screens.dia.DiaScreen
+import br.com.irede.pontoeletronico.ui.screens.historico.HistoricoScreen
+import br.com.irede.pontoeletronico.ui.screens.perfil.PerfilScreen
 import br.com.irede.pontoeletronico.ui.splash.SplashScreen
 import br.com.irede.pontoeletronico.ui.themes.AppTheme
 
@@ -62,7 +72,26 @@ fun AppNavHost(
         }
 
         composable(AppRoutes.MAIN) {
-            AppBottomBar()
+            var abaSelecionada by rememberSaveable { mutableStateOf(Destination.Dia) }
+            Scaffold(
+                bottomBar = {
+                    AppBottomBar(
+                        selected = abaSelecionada,
+                        onSelect = { abaSelecionada = it },
+                    )
+                },
+            ) { innerPadding ->
+                val conteudoModifier = Modifier.padding(innerPadding)
+                when (abaSelecionada) {
+                    // As telas de Registro de Ponto (#31) e Detalhe (#34) ainda nao
+                    // sao rotas; por ora os callbacks ficam no-op.
+                    Destination.Dia -> DiaScreen(onRegistroPonto = {}, modifier = conteudoModifier)
+
+                    Destination.Historico -> HistoricoScreen(onDetalhe = {}, modifier = conteudoModifier)
+
+                    Destination.Perfil -> PerfilScreen(modifier = conteudoModifier)
+                }
+            }
         }
     }
 }

@@ -55,8 +55,8 @@ fun DiaScreen(
         dias = uiState.dias,
         diaSelecionadoId = uiState.diaSelecionadoId,
         onDiaSelecionado = viewModel::selecionarDia,
-        onMesAnterior = viewModel::mesAnterior,
-        onProximoMes = viewModel::proximoMes,
+        onSemanaAnterior = viewModel::semanaAnterior,
+        onProximaSemana = viewModel::proximaSemana,
         onRegistroPonto = onRegistroPonto,
         modifier = modifier,
     )
@@ -74,8 +74,8 @@ fun DiaContent(
     dias: List<DiaCalendario>,
     diaSelecionadoId: String,
     onDiaSelecionado: (String) -> Unit,
-    onMesAnterior: () -> Unit,
-    onProximoMes: () -> Unit,
+    onSemanaAnterior: () -> Unit,
+    onProximaSemana: () -> Unit,
     onRegistroPonto: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -98,8 +98,8 @@ fun DiaContent(
                 dias = dias,
                 diaSelecionadoId = diaSelecionadoId,
                 onDiaSelecionado = onDiaSelecionado,
-                onMesAnterior = onMesAnterior,
-                onProximoMes = onProximoMes,
+                onSemanaAnterior = onSemanaAnterior,
+                onProximaSemana = onProximaSemana,
             )
 
             when {
@@ -176,8 +176,8 @@ private fun DiaContentPreview() {
             dias = semanaExemplo,
             diaSelecionadoId = DIA_SELECIONADO_PLACEHOLDER,
             onDiaSelecionado = {},
-            onMesAnterior = {},
-            onProximoMes = {},
+            onSemanaAnterior = {},
+            onProximaSemana = {},
             onRegistroPonto = {},
         )
     }
@@ -194,8 +194,8 @@ private fun DiaContentVazioPreview() {
             dias = semanaExemplo,
             diaSelecionadoId = DIA_SELECIONADO_PLACEHOLDER,
             onDiaSelecionado = {},
-            onMesAnterior = {},
-            onProximoMes = {},
+            onSemanaAnterior = {},
+            onProximaSemana = {},
             onRegistroPonto = {},
         )
     }

@@ -11,6 +11,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.temporal.TemporalAdjusters
 
 /**
  * Estado observavel da tela Dia (Ponto Eletronico): o mes exibido, os dias da
@@ -25,8 +28,9 @@ data class DiaUiState(
 )
 
 /**
- * ViewModel da tela Dia (MVVM). Mantem a semana e o dia selecionado e busca os
- * registros do dia no repositorio.
+ * ViewModel da tela Dia (MVVM). Monta a semana real (Dom..Sab) a partir do dia
+ * selecionado via java.time, iniciando no dia atual, e busca os registros do
+ * dia no repositorio. As setas navegam de semana em semana.
  *
  * O construtor sem argumentos usa o fake e serve ao viewModel() do Compose;
  * o construtor com o repositorio serve a injecao (Hilt) e aos testes.
@@ -39,57 +43,94 @@ class DiaViewModel(
     private val _uiState = MutableStateFlow(DiaUiState())
     val uiState: StateFlow<DiaUiState> = _uiState.asStateFlow()
 
-    // Registros por dia (chave = id do DiaCalendario). Na fase de mock, so o
-    // dia padrao tem batidas; os demais exercitam o estado vazio da tela.
-    private var registrosPorDia: Map<String, List<RegistroPonto>> = emptyMap()
+    private val hoje: LocalDate = LocalDate.now()
+    private var diaSelecionado: LocalDate = hoje
+
+    // Batidas do dia atual vindas do repositorio. Na fase de mock, so "hoje"
+    // tem registros; os demais dias exercitam o estado vazio da tela. Troca
+    // pela fonte real (keyed por data) no #39.
+    private var registrosDeHoje: List<RegistroPonto> = emptyList()
 
     init {
-        carregarSemana()
+        renderizar(carregando = true)
+        carregarRegistros()
     }
 
-    private fun carregarSemana() {
+    private fun carregarRegistros() {
         viewModelScope.launch {
-            _uiState.update {
-                it.copy(
-                    carregando = true,
-                    mesAno = MES_ANO,
-                    dias = SEMANA,
-                    diaSelecionadoId = DIA_PADRAO,
+            registrosDeHoje = repository.registrosDoDia()
+            renderizar(carregando = false)
+        }
+    }
+
+    /** Seleciona um dia da semana exibida e mostra os registros desse dia. */
+    fun selecionarDia(id: String) {
+        diaSelecionado = LocalDate.parse(id)
+        renderizar(carregando = _uiState.value.carregando)
+    }
+
+    /** Recua uma semana, mantendo o mesmo dia da semana selecionado. */
+    fun semanaAnterior() {
+        diaSelecionado = diaSelecionado.minusWeeks(1)
+        renderizar(carregando = _uiState.value.carregando)
+    }
+
+    /** Avanca uma semana, mantendo o mesmo dia da semana selecionado. */
+    fun proximaSemana() {
+        diaSelecionado = diaSelecionado.plusWeeks(1)
+        renderizar(carregando = _uiState.value.carregando)
+    }
+
+    private fun renderizar(carregando: Boolean) {
+        val inicioSemana = diaSelecionado.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
+        val dias =
+            (0L until DIAS_NA_SEMANA).map { offset ->
+                val data = inicioSemana.plusDays(offset)
+                DiaCalendario(
+                    id = data.toString(),
+                    sigla = SIGLAS.getValue(data.dayOfWeek),
+                    numero = "%02d".format(data.dayOfMonth),
                 )
             }
-            val registros = repository.registrosDoDia()
-            registrosPorDia = mapOf(DIA_PADRAO to registros)
-            _uiState.update { it.copy(carregando = false, registros = registros) }
-        }
-    }
-
-    /** Seleciona um dia da semana e mostra os registros correspondentes. */
-    fun selecionarDia(id: String) {
         _uiState.update {
-            it.copy(diaSelecionadoId = id, registros = registrosPorDia[id].orEmpty())
+            it.copy(
+                carregando = carregando,
+                mesAno = "${MESES[diaSelecionado.monthValue - 1]} de ${diaSelecionado.year}",
+                dias = dias,
+                diaSelecionadoId = diaSelecionado.toString(),
+                registros = if (diaSelecionado == hoje) registrosDeHoje else emptyList(),
+            )
         }
     }
-
-    // TODO(data): a paginacao de mes/semana depende de datas reais (java.time);
-    //  enquanto o mock usa String, as setas apenas ancoram a navegacao futura.
-    fun mesAnterior() = Unit
-
-    fun proximoMes() = Unit
 
     private companion object {
-        const val MES_ANO = "Outubro de 2026"
-        const val DIA_PADRAO = "2026-10-02"
+        const val DIAS_NA_SEMANA = 7L
 
-        // Semana mockada espelhando o prototipo (Dom 30 .. Sab 06).
-        val SEMANA =
+        val SIGLAS =
+            mapOf(
+                DayOfWeek.SUNDAY to "Dom",
+                DayOfWeek.MONDAY to "Seg",
+                DayOfWeek.TUESDAY to "Ter",
+                DayOfWeek.WEDNESDAY to "Qua",
+                DayOfWeek.THURSDAY to "Qui",
+                DayOfWeek.FRIDAY to "Sex",
+                DayOfWeek.SATURDAY to "Sáb",
+            )
+
+        val MESES =
             listOf(
-                DiaCalendario(id = "2026-09-30", sigla = "Dom", numero = "30"),
-                DiaCalendario(id = "2026-10-01", sigla = "Seg", numero = "01"),
-                DiaCalendario(id = "2026-10-02", sigla = "Ter", numero = "02"),
-                DiaCalendario(id = "2026-10-03", sigla = "Qua", numero = "03"),
-                DiaCalendario(id = "2026-10-04", sigla = "Qui", numero = "04"),
-                DiaCalendario(id = "2026-10-05", sigla = "Sex", numero = "05"),
-                DiaCalendario(id = "2026-10-06", sigla = "Sab", numero = "06"),
+                "Janeiro",
+                "Fevereiro",
+                "Março",
+                "Abril",
+                "Maio",
+                "Junho",
+                "Julho",
+                "Agosto",
+                "Setembro",
+                "Outubro",
+                "Novembro",
+                "Dezembro",
             )
     }
 }

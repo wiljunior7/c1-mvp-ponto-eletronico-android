@@ -41,8 +41,8 @@ fun CalendarioSemana(
     dias: List<DiaCalendario>,
     diaSelecionadoId: String,
     onDiaSelecionado: (String) -> Unit,
-    onMesAnterior: () -> Unit,
-    onProximoMes: () -> Unit,
+    onSemanaAnterior: () -> Unit,
+    onProximaSemana: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -55,10 +55,10 @@ fun CalendarioSemana(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = onMesAnterior) {
+            IconButton(onClick = onSemanaAnterior) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Mês anterior",
+                    contentDescription = "Semana anterior",
                     tint = AppTheme.colors.onBackground,
                 )
             }
@@ -67,10 +67,10 @@ fun CalendarioSemana(
                 style = AppTheme.typography.titulo3,
                 color = AppTheme.colors.onBackground,
             )
-            IconButton(onClick = onProximoMes) {
+            IconButton(onClick = onProximaSemana) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                    contentDescription = "Próximo mês",
+                    contentDescription = "Próxima semana",
                     tint = AppTheme.colors.onBackground,
                 )
             }
@@ -114,8 +114,8 @@ private fun CalendarioSemanaPreview() {
             dias = semanaExemplo,
             diaSelecionadoId = "2026-04-15",
             onDiaSelecionado = {},
-            onMesAnterior = {},
-            onProximoMes = {},
+            onSemanaAnterior = {},
+            onProximaSemana = {},
             modifier = Modifier.padding(AppTheme.spacing.md),
         )
     }

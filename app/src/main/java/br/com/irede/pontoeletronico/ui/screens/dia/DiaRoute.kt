@@ -6,6 +6,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 
 /**
  * Etapas do fluxo de registro de ponto sobre a tela Dia.
@@ -32,11 +34,18 @@ fun DiaRoute(modifier: Modifier = Modifier) {
         }
 
         EtapaRegistro.FORMULARIO -> {
-            RegistroPontoScreen(
-                onPontoRegistrado = { etapa = EtapaRegistro.SUCESSO },
-                onRegistroFalhou = { etapa = EtapaRegistro.FALHA },
-                onVoltar = { etapa = EtapaRegistro.NENHUMA },
-            )
+            // O AppDialog do modal e so o cartao; a janela/scrim centralizada vem
+            // daqui (Dialog), como nas variantes de sucesso/erro.
+            Dialog(
+                onDismissRequest = { etapa = EtapaRegistro.NENHUMA },
+                properties = DialogProperties(usePlatformDefaultWidth = false),
+            ) {
+                RegistroPontoScreen(
+                    onPontoRegistrado = { etapa = EtapaRegistro.SUCESSO },
+                    onRegistroFalhou = { etapa = EtapaRegistro.FALHA },
+                    onVoltar = { etapa = EtapaRegistro.NENHUMA },
+                )
+            }
         }
 
         EtapaRegistro.SUCESSO -> {

@@ -23,7 +23,7 @@ import br.com.irede.pontoeletronico.session.SessionManager
 import br.com.irede.pontoeletronico.ui.components.AppBottomBar
 import br.com.irede.pontoeletronico.ui.components.Destination
 import br.com.irede.pontoeletronico.ui.components.PrimaryButton
-import br.com.irede.pontoeletronico.ui.screens.dia.DiaScreen
+import br.com.irede.pontoeletronico.ui.screens.dia.DiaRoute
 import br.com.irede.pontoeletronico.ui.screens.historico.HistoricoScreen
 import br.com.irede.pontoeletronico.ui.screens.perfil.PerfilScreen
 import br.com.irede.pontoeletronico.ui.splash.SplashScreen
@@ -102,10 +102,9 @@ fun AppNavHost(
             ) { innerPadding ->
                 val conteudoModifier = Modifier.padding(innerPadding)
                 when (abaSelecionada) {
-                    // As telas de Registro de Ponto (#31) e Detalhe (#34) ainda nao
-                    // sao rotas; por ora os callbacks ficam no-op.
-                    Destination.Dia -> DiaScreen(onRegistroPonto = {}, modifier = conteudoModifier)
+                    Destination.Dia -> DiaRoute(modifier = conteudoModifier)
 
+                    // Detalhe do Registro (#34) ainda nao e rota; callback no-op por ora.
                     Destination.Historico -> HistoricoScreen(onDetalhe = {}, modifier = conteudoModifier)
 
                     Destination.Perfil -> PerfilScreen(modifier = conteudoModifier)

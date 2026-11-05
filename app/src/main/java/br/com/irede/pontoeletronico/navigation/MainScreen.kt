@@ -4,14 +4,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.window.DialogProperties
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
+import br.com.irede.pontoeletronico.domain.model.RegistroDia
 import br.com.irede.pontoeletronico.ui.components.AppBottomBar
 import br.com.irede.pontoeletronico.ui.components.Destination
 import br.com.irede.pontoeletronico.ui.screens.dia.DiaScreen
@@ -35,6 +37,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
     val rotaAtual = backStackEntry?.destination?.route
     val abaSelecionada =
         Destination.entries.firstOrNull { it.route == rotaAtual } ?: Destination.Dia
+    var diaSelecionado by remember { mutableStateOf<RegistroDia?>(null) }
 
     Scaffold(
         modifier = modifier,
@@ -60,10 +63,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
             composable(Destination.Dia.route) {
                 DiaScreen(onRegistroPonto = { tabController.navigate(Routes.REGISTRO_PONTO) })
             }
-            dialog(
-                Routes.REGISTRO_PONTO,
-                dialogProperties = DialogProperties(usePlatformDefaultWidth = false),
-            ) {
+            composable(Routes.REGISTRO_PONTO) {
                 RegistroPontoScreen(
                     onPontoRegistrado = { tabController.navigate(Routes.PONTO_REGISTRADO) },
                     onRegistroFalhou = { tabController.navigate(Routes.REGISTRO_FALHOU) },
@@ -81,13 +81,19 @@ fun MainScreen(modifier: Modifier = Modifier) {
                 )
             }
             composable(Destination.Historico.route) {
-                HistoricoScreen(onDetalhe = { tabController.navigate(Routes.HISTORICO_DETALHE) })
+                HistoricoScreen(onDetalhe = { dia ->
+                    diaSelecionado = dia
+                    tabController.navigate(Routes.HISTORICO_DETALHE)
+                })
             }
             composable(Routes.HISTORICO_DETALHE) {
-                HistoricoDetalheScreen(
-                    onContestar = { tabController.navigate(Routes.CONTESTACAO_ANALISE) },
-                    onVoltar = { tabController.popBackStack() },
-                )
+                diaSelecionado?.let { dia ->
+                    HistoricoDetalheScreen(
+                        dia = dia,
+                        onContestar = { tabController.navigate(Routes.CONTESTACAO_ANALISE) },
+                        onVoltar = { tabController.popBackStack() },
+                    )
+                }
             }
             composable(Routes.CONTESTACAO_ANALISE) {
                 ContestacaoAnaliseScreen(

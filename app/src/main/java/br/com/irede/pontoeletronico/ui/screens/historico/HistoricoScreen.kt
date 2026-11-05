@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
+import br.com.irede.pontoeletronico.domain.model.RegistroDia
 import br.com.irede.pontoeletronico.ui.components.HistoricoRegistro
 import br.com.irede.pontoeletronico.ui.components.StatusTag
 import br.com.irede.pontoeletronico.ui.components.TipoStatus
@@ -24,7 +25,7 @@ import br.com.irede.pontoeletronico.ui.themes.AppTheme
 
 @Composable
 fun HistoricoScreen(
-    onDetalhe: () -> Unit,
+    onDetalhe: (RegistroDia) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HistoricoViewModel = viewModel(),
 ) {
@@ -46,13 +47,13 @@ fun HistoricoScreen(
         ) {
             items(uiState.dias, key = { it.data }) { dia ->
                 Column(
-                    modifier = Modifier.clickable(onClick = onDetalhe),
                     horizontalAlignment = Alignment.End,
                     verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.sm),
                 ) {
                     HistoricoRegistro(
                         data = dia.data,
                         horario = if (dia.registros.isEmpty()) "Sem registro" else dia.totalTrabalhado,
+                        modifier = Modifier.clickable { onDetalhe(dia) },
                     )
                     StatusTag(tipo = TipoStatus.JORNADA_COMPLETA)
                 }

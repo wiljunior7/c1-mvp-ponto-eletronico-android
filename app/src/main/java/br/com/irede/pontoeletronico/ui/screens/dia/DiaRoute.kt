@@ -8,6 +8,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.viewmodel.compose.viewModel
+import br.com.irede.pontoeletronico.di.AppViewModelProvider
 
 /**
  * Etapas do fluxo de registro de ponto sobre a tela Dia.
@@ -26,6 +28,7 @@ fun DiaRoute(modifier: Modifier = Modifier) {
     DiaScreen(
         onRegistroPonto = { etapa = EtapaRegistro.FORMULARIO },
         modifier = modifier,
+        viewModel = viewModel(factory = AppViewModelProvider.Factory),
     )
 
     when (etapa) {
@@ -44,6 +47,7 @@ fun DiaRoute(modifier: Modifier = Modifier) {
                     onPontoRegistrado = { etapa = EtapaRegistro.SUCESSO },
                     onRegistroFalhou = { etapa = EtapaRegistro.FALHA },
                     onVoltar = { etapa = EtapaRegistro.NENHUMA },
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
                 )
             }
         }

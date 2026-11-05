@@ -4,30 +4,33 @@ import br.com.irede.pontoeletronico.domain.model.RegistroDia
 import br.com.irede.pontoeletronico.domain.model.RegistroPonto
 import br.com.irede.pontoeletronico.domain.model.TipoRegistro
 import br.com.irede.pontoeletronico.domain.repository.RegistroPontoRepository
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import java.time.Duration
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.LocalTime
 
 /**
- * Implementacao FAKE do repositorio de ponto: devolve dados mockados com uma
- * pequena latencia para exercitar os estados de carregamento (skeleton).
- * Trocar pela fonte real (API/Room) sem mexer na UI nem nos ViewModels.
+ * Implementacao FAKE do repositorio: devolve dados mockados de forma reativa.
+ * Continua servindo aos @Preview e ao viewModel() padrao das telas; a fonte
+ * real do app e a [RegistroPontoRepositoryRoom].
  */
 class RegistroPontoRepositoryFake : RegistroPontoRepository {
-    override suspend fun registrosDoDia(): List<RegistroPonto> {
-        delay(LATENCIA_MOCK)
-        return registrosPadrao(DIA_PADRAO)
-    }
-
-    override suspend fun historico(): List<RegistroDia> {
-        delay(LATENCIA_MOCK)
-        return listOf(
-            diaMock(LocalDate.of(2026, 4, 14), Duration.ofHours(8).plusMinutes(5)),
-            diaMock(LocalDate.of(2026, 4, 15), Duration.ofHours(7).plusMinutes(58)),
-            diaMock(LocalDate.of(2026, 4, 16), Duration.ofHours(8).plusMinutes(10)),
+    override fun observarHistorico(): Flow<List<RegistroDia>> =
+        flowOf(
+            listOf(
+                diaMock(LocalDate.of(2026, 4, 14), Duration.ofHours(8).plusMinutes(5)),
+                diaMock(LocalDate.of(2026, 4, 15), Duration.ofHours(7).plusMinutes(58)),
+                diaMock(LocalDate.of(2026, 4, 16), Duration.ofHours(8).plusMinutes(10)),
+            ),
         )
+
+    override fun observarDia(dia: LocalDate): Flow<List<RegistroPonto>> = flowOf(registrosPadrao(dia))
+
+    override suspend fun ultimoRegistro(): RegistroPonto? = null
+
+    override suspend fun registrar(registro: RegistroPonto) {
+        // No-op no fake: nao ha persistencia em memoria nesta fase de mock.
     }
 
     private fun diaMock(
@@ -46,9 +49,4 @@ class RegistroPontoRepositoryFake : RegistroPontoRepository {
             RegistroPonto(id = 3, tipo = TipoRegistro.ENTRADA, dataHora = data.atTime(LocalTime.of(13, 30))),
             RegistroPonto(id = 4, tipo = TipoRegistro.SAIDA, dataHora = data.atTime(LocalTime.of(17, 30))),
         )
-
-    private companion object {
-        const val LATENCIA_MOCK = 1500L
-        val DIA_PADRAO: LocalDate = LocalDate.of(2026, 10, 2)
-    }
 }

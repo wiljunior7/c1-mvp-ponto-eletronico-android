@@ -6,9 +6,11 @@ import br.com.irede.pontoeletronico.data.repository.RegistroPontoRepositoryFake
 import br.com.irede.pontoeletronico.domain.model.RegistroPonto
 import br.com.irede.pontoeletronico.domain.repository.RegistroPontoRepository
 import br.com.irede.pontoeletronico.ui.components.DiaCalendario
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
@@ -31,56 +33,54 @@ data class DiaUiState(
 
 /**
  * ViewModel da tela Dia (MVVM). Monta a semana real (Dom..Sab) a partir do dia
- * selecionado via java.time, iniciando no dia atual, e busca os registros do
- * dia no repositorio. As setas navegam de semana em semana.
+ * selecionado via java.time, iniciando no dia atual, e observa os registros do
+ * dia no repositorio (fonte reativa): ao trocar de dia/semana a lista se
+ * atualiza sozinha. As setas navegam de semana em semana.
  *
- * O construtor sem argumentos usa o fake e serve ao viewModel() do Compose;
- * o construtor com o repositorio serve a injecao (Hilt) e aos testes.
+ * O construtor sem argumentos usa o fake e serve ao viewModel() do Compose nos
+ * @Preview; o construtor com o repositorio recebe a fonte real via injecao
+ * (ServiceLocator/Factory) e serve aos testes.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 class DiaViewModel(
     private val repository: RegistroPontoRepository,
 ) : ViewModel() {
     constructor() : this(RegistroPontoRepositoryFake())
 
+    private val hoje: LocalDate = LocalDate.now()
+    private val diaSelecionado = MutableStateFlow(hoje)
+
     private val _uiState = MutableStateFlow(DiaUiState())
     val uiState: StateFlow<DiaUiState> = _uiState.asStateFlow()
 
-    private val hoje: LocalDate = LocalDate.now()
-    private var diaSelecionado: LocalDate = hoje
-
-    // Batidas do dia atual vindas do repositorio. Na fase de mock, so "hoje"
-    // tem registros; os demais dias exercitam o estado vazio da tela. Troca
-    // pela fonte real (keyed por data) no #39.
-    private var registrosDeHoje: List<RegistroPonto> = emptyList()
-
     init {
-        renderizar(carregando = true)
-        carregarRegistros()
-    }
-
-    private fun carregarRegistros() {
+        // O calendario reage ao dia selecionado.
         viewModelScope.launch {
-            registrosDeHoje = repository.registrosDoDia()
-            renderizar(carregando = false)
+            diaSelecionado.collect { dia -> renderizarCalendario(dia) }
+        }
+        // Os registros do dia selecionado vem do repositorio (reativo).
+        viewModelScope.launch {
+            diaSelecionado
+                .flatMapLatest { dia -> repository.observarDia(dia) }
+                .collect { registros ->
+                    _uiState.update { it.copy(carregando = false, registros = registros) }
+                }
         }
     }
 
     /** Seleciona um dia da semana exibida e mostra os registros desse dia. */
     fun selecionarDia(id: String) {
-        diaSelecionado = LocalDate.parse(id)
-        renderizar(carregando = _uiState.value.carregando)
+        diaSelecionado.value = LocalDate.parse(id)
     }
 
     /** Recua uma semana, mantendo o mesmo dia da semana selecionado. */
     fun semanaAnterior() {
-        diaSelecionado = diaSelecionado.minusWeeks(1)
-        renderizar(carregando = _uiState.value.carregando)
+        diaSelecionado.value = diaSelecionado.value.minusWeeks(1)
     }
 
     /** Avanca uma semana, mantendo o mesmo dia da semana selecionado. */
     fun proximaSemana() {
-        diaSelecionado = diaSelecionado.plusWeeks(1)
-        renderizar(carregando = _uiState.value.carregando)
+        diaSelecionado.value = diaSelecionado.value.plusWeeks(1)
     }
 
     /**
@@ -91,17 +91,16 @@ class DiaViewModel(
         ano: Int,
         mes: Int,
     ) {
-        diaSelecionado =
+        diaSelecionado.value =
             if (ano == hoje.year && mes == hoje.monthValue) {
                 hoje
             } else {
                 LocalDate.of(ano, mes, 1)
             }
-        renderizar(carregando = _uiState.value.carregando)
     }
 
-    private fun renderizar(carregando: Boolean) {
-        val inicioSemana = diaSelecionado.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
+    private fun renderizarCalendario(dia: LocalDate) {
+        val inicioSemana = dia.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
         val dias =
             (0L until DIAS_NA_SEMANA).map { offset ->
                 val data = inicioSemana.plusDays(offset)
@@ -113,13 +112,11 @@ class DiaViewModel(
             }
         _uiState.update {
             it.copy(
-                carregando = carregando,
-                mesAno = "${MESES[diaSelecionado.monthValue - 1]} de ${diaSelecionado.year}",
-                ano = diaSelecionado.year,
-                mes = diaSelecionado.monthValue,
+                mesAno = "${MESES[dia.monthValue - 1]} de ${dia.year}",
+                ano = dia.year,
+                mes = dia.monthValue,
                 dias = dias,
-                diaSelecionadoId = diaSelecionado.toString(),
-                registros = if (diaSelecionado == hoje) registrosDeHoje else emptyList(),
+                diaSelecionadoId = dia.toString(),
             )
         }
     }

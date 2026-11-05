@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.spotless)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -40,6 +41,9 @@ android {
 
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs) // suporte a java.time no minSdk 24
+    implementation(libs.androidx.room.runtime) // Room: persistencia local (inclui suporte a coroutines/Flow desde 2.7)
+    ksp(libs.androidx.room.compiler) // gerador de codigo do Room (KSP)
+    implementation(libs.androidx.datastore.preferences) // DataStore: sessao
     implementation("androidx.compose.material:material-icons-extended") // dependencia dos icones
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

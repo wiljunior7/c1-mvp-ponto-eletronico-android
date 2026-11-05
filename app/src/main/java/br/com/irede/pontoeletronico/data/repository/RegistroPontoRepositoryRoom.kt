@@ -45,6 +45,8 @@ class RegistroPontoRepositoryRoom(
                 .sortedBy { it.dataHora }
         }
 
+    override suspend fun ultimoRegistro(): RegistroPonto? = dao.ultimo()?.toDomain()
+
     override suspend fun registrar(registro: RegistroPonto) {
         dao.inserir(registro.toEntity())
     }

@@ -19,6 +19,9 @@ interface RegistroPontoRepository {
     /** Batidas de um dia especifico, em ordem cronologica. */
     fun observarDia(dia: LocalDate): Flow<List<RegistroPonto>>
 
-    /** Persiste uma batida. A regra de ponto (tipo/validacao) entra no #40. */
+    /** Ultima batida registrada (a mais recente), ou null se nao ha nenhuma. */
+    suspend fun ultimoRegistro(): RegistroPonto?
+
+    /** Persiste uma batida. A regra de ponto (alternancia/janela) vive no RegistrarPontoUseCase (#40). */
     suspend fun registrar(registro: RegistroPonto)
 }

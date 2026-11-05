@@ -27,6 +27,8 @@ class RegistroPontoRepositoryFake : RegistroPontoRepository {
 
     override fun observarDia(dia: LocalDate): Flow<List<RegistroPonto>> = flowOf(registrosPadrao(dia))
 
+    override suspend fun ultimoRegistro(): RegistroPonto? = null
+
     override suspend fun registrar(registro: RegistroPonto) {
         // No-op no fake: nao ha persistencia em memoria nesta fase de mock.
     }

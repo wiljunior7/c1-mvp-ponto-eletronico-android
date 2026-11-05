@@ -14,6 +14,9 @@ interface RegistroDao {
     @Query("SELECT * FROM registros ORDER BY dataHora DESC")
     fun observarTodos(): Flow<List<RegistroEntity>>
 
+    @Query("SELECT * FROM registros ORDER BY dataHora DESC LIMIT 1")
+    suspend fun ultimo(): RegistroEntity?
+
     @Insert
     suspend fun inserir(registro: RegistroEntity): Long
 

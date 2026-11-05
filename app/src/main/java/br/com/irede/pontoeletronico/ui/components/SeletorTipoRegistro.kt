@@ -31,6 +31,7 @@ fun SeletorTipoRegistro(
     tipoSelecionado: TipoRegistro,
     onSelecionar: (TipoRegistro) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -43,6 +44,7 @@ fun SeletorTipoRegistro(
 
             Surface(
                 onClick = { onSelecionar(tipo) },
+                enabled = enabled,
                 modifier = Modifier.weight(1f),
                 shape = AppTheme.shapes.medium,
                 color = if (selecionado) AppTheme.colors.surface else AppTheme.colors.surfaceVariant,

@@ -5,7 +5,9 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import br.com.irede.pontoeletronico.App
+import br.com.irede.pontoeletronico.domain.usecase.RegistrarPontoUseCase
 import br.com.irede.pontoeletronico.ui.screens.dia.DiaViewModel
+import br.com.irede.pontoeletronico.ui.screens.dia.RegistroPontoViewModel
 import br.com.irede.pontoeletronico.ui.screens.historico.HistoricoViewModel
 
 /**
@@ -18,6 +20,7 @@ object AppViewModelProvider {
         viewModelFactory {
             initializer { DiaViewModel(app().container.registroPontoRepository) }
             initializer { HistoricoViewModel(app().container.registroPontoRepository) }
+            initializer { RegistroPontoViewModel(RegistrarPontoUseCase(app().container.registroPontoRepository)) }
         }
 }
 

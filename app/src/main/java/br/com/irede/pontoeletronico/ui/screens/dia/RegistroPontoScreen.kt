@@ -39,9 +39,10 @@ fun RegistroPontoScreen(
         data = uiState.data,
         hora = uiState.hora,
         tipoSelecionado = uiState.tipoSelecionado,
-        onSelecionarTipo = viewModel::selecionarTipo,
-        onConfirmar = onPontoRegistrado,
+        onConfirmar = { viewModel.registrar(aoSucesso = onPontoRegistrado, aoFalhar = onRegistroFalhou) },
         modifier = modifier,
+        // O tipo e definido pela regra de alternancia (#40); seletor so exibe.
+        seletorHabilitado = false,
     )
 }
 
@@ -54,9 +55,10 @@ fun RegistroPontoModal(
     data: String,
     hora: String,
     tipoSelecionado: TipoRegistro,
-    onSelecionarTipo: (TipoRegistro) -> Unit,
     onConfirmar: () -> Unit,
     modifier: Modifier = Modifier,
+    onSelecionarTipo: (TipoRegistro) -> Unit = {},
+    seletorHabilitado: Boolean = true,
 ) {
     AppDialog(
         titulo = "Registro de Ponto",
@@ -78,6 +80,7 @@ fun RegistroPontoModal(
                 tipoSelecionado = tipoSelecionado,
                 onSelecionar = onSelecionarTipo,
                 modifier = Modifier.fillMaxWidth(),
+                enabled = seletorHabilitado,
             )
         },
         acoes = { PrimaryButton(action = onConfirmar, text = "Registrar", enable = true) },

@@ -47,6 +47,7 @@ fun DiaRoute(modifier: Modifier = Modifier) {
                     onPontoRegistrado = { etapa = EtapaRegistro.SUCESSO },
                     onRegistroFalhou = { etapa = EtapaRegistro.FALHA },
                     onVoltar = { etapa = EtapaRegistro.NENHUMA },
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
                 )
             }
         }

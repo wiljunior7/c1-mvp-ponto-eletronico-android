@@ -44,6 +44,15 @@ class RegistroPontoViewModel(
     val uiState: StateFlow<RegistroPontoUiState> = _uiState.asStateFlow()
 
     init {
+        aoAbrir()
+    }
+
+    /**
+     * Recarrega data/hora atuais e recalcula o tipo pela regra de alternancia.
+     * O VM fica preso ao NavBackStackEntry e e reusado entre aberturas do modal,
+     * entao a tela chama isto a cada abertura (senao o tipo ficaria congelado).
+     */
+    fun aoAbrir() {
         val agora = Date()
         _uiState.update {
             it.copy(data = formatar(FORMATO_DATA, agora), hora = formatar(FORMATO_HORA, agora))

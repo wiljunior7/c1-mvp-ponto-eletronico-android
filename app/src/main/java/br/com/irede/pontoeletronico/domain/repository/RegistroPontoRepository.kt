@@ -2,14 +2,23 @@ package br.com.irede.pontoeletronico.domain.repository
 
 import br.com.irede.pontoeletronico.domain.model.RegistroDia
 import br.com.irede.pontoeletronico.domain.model.RegistroPonto
+import kotlinx.coroutines.flow.Flow
+import java.time.LocalDate
 
 /**
  * CONTRATO de acesso aos registros de ponto. A UI (via ViewModels) depende
- * desta interface, nunca da implementacao concreta. Hoje e atendida por um
- * fake com dados mockados; depois entra a fonte real (API/Room).
+ * desta interface, nunca da implementacao concreta.
+ *
+ * As leituras sao reativas ([Flow]): a fonte real (Room) emite de novo a cada
+ * mudanca no banco, entao a tela se atualiza sozinha apos um [registrar].
  */
 interface RegistroPontoRepository {
-    suspend fun registrosDoDia(): List<RegistroPonto>
+    /** Historico agrupado por dia, do mais recente para o mais antigo. */
+    fun observarHistorico(): Flow<List<RegistroDia>>
 
-    suspend fun historico(): List<RegistroDia>
+    /** Batidas de um dia especifico, em ordem cronologica. */
+    fun observarDia(dia: LocalDate): Flow<List<RegistroPonto>>
+
+    /** Persiste uma batida. A regra de ponto (tipo/validacao) entra no #40. */
+    suspend fun registrar(registro: RegistroPonto)
 }

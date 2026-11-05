@@ -14,10 +14,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import br.com.irede.pontoeletronico.di.AppViewModelProvider
 import br.com.irede.pontoeletronico.session.DefaultSessionManager
 import br.com.irede.pontoeletronico.session.SessionManager
 import br.com.irede.pontoeletronico.ui.components.AppBottomBar
@@ -102,12 +104,22 @@ fun AppNavHost(
             ) { innerPadding ->
                 val conteudoModifier = Modifier.padding(innerPadding)
                 when (abaSelecionada) {
-                    Destination.Dia -> DiaRoute(modifier = conteudoModifier)
+                    Destination.Dia -> {
+                        DiaRoute(modifier = conteudoModifier)
+                    }
 
                     // Detalhe do Registro (#34) ainda nao e rota; callback no-op por ora.
-                    Destination.Historico -> HistoricoScreen(onDetalhe = {}, modifier = conteudoModifier)
+                    Destination.Historico -> {
+                        HistoricoScreen(
+                            onDetalhe = {},
+                            modifier = conteudoModifier,
+                            viewModel = viewModel(factory = AppViewModelProvider.Factory),
+                        )
+                    }
 
-                    Destination.Perfil -> PerfilScreen(modifier = conteudoModifier)
+                    Destination.Perfil -> {
+                        PerfilScreen(modifier = conteudoModifier)
+                    }
                 }
             }
         }

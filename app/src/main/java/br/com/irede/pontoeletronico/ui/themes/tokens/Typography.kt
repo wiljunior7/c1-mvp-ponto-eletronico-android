@@ -16,6 +16,8 @@ data class Typography(
     val texto: TextStyle,
     val legenda: TextStyle,
     val hora: TextStyle,
+    /** Rotulo dos botoes de acao (Figma: Label/L Strong). */
+    val botao: TextStyle,
 )
 
 val LocalTypography =

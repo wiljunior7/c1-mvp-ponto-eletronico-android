@@ -1,4 +1,4 @@
-package br.com.irede.pontoeletronico.ui.themes.components
+package br.com.irede.pontoeletronico.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

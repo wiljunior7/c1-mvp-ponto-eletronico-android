@@ -2,8 +2,10 @@ package br.com.irede.pontoeletronico.ui.components
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -105,5 +107,25 @@ private fun AppTopBarVoltarPreview() {
             titulo = "Detalhes do Registro",
             onVoltar = {},
         )
+    }
+}
+
+/**
+ * Botao "voltar" das telas sem barra de topo (Criar conta, Conta criada): seta
+ * em um circulo claro, como no Figma. Area de toque de 48dp (IconButton).
+ */
+@Composable
+fun AppBotaoVoltar(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    IconButton(onClick = onClick, modifier = modifier) {
+        Surface(shape = CircleShape, color = AppTheme.colors.surfaceVariant, contentColor = AppTheme.colors.primary) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                contentDescription = "Voltar",
+                modifier = Modifier.padding(AppTheme.spacing.xs),
+            )
+        }
     }
 }

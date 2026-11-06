@@ -134,6 +134,7 @@ fun DesignSystemCatalog() {
             Row { Text(text = "Titulo 1 - Capacita Brasil.", style = AppTheme.typography.titulo1) }
             Row { Text(text = "Titulo 2 - Capacita Brasil Ponto Eletrônico.", style = AppTheme.typography.titulo2) }
             Row { Text(text = "Corpo - Capacita Brasil Ponto Eletrônico Desevolvimento Android.", style = AppTheme.typography.texto) }
+            Row { Text(text = "BOTÃO - ENTRAR", style = AppTheme.typography.botao) }
             Row {
                 Text(
                     text = "Legenda - Capacita Brasil Ponto Eletrônico Desevolvimento Android MVP 5.",

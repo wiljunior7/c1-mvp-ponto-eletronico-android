@@ -36,7 +36,7 @@ import br.com.irede.pontoeletronico.ui.themes.AppTheme
  */
 @Composable
 fun AppDialog(
-    titulo: String,
+    titulo: String?,
     modifier: Modifier = Modifier,
     icone: ImageVector? = null,
     corIcone: Color = AppTheme.colors.primary,
@@ -62,12 +62,14 @@ fun AppDialog(
                     modifier = Modifier.size(48.dp),
                 )
             }
-            Text(
-                text = titulo,
-                style = AppTheme.typography.titulo2,
-                color = AppTheme.colors.primary,
-                textAlign = TextAlign.Center,
-            )
+            if (titulo != null) {
+                Text(
+                    text = titulo,
+                    style = AppTheme.typography.titulo2,
+                    color = AppTheme.colors.primary,
+                    textAlign = TextAlign.Center,
+                )
+            }
             conteudo?.invoke(this)
             acoes?.invoke(this)
         }
@@ -103,15 +105,15 @@ fun AppDialogSucesso(
 }
 
 /**
- * Variante de erro: diálogo com ícone de falha, título, descrição e uma ação
- * de confirmação (ex.: "OK"). Usado quando o registro falha.
+ * Variante de erro: diálogo com ícone de falha, título opcional, descrição e
+ * uma ação de confirmação (ex.: "OK"). Usado quando o registro ou o login falham.
  */
 @Composable
 fun AppDialogErro(
     onConfirmar: () -> Unit,
     descricao: String,
     modifier: Modifier = Modifier,
-    titulo: String = "Registro falhou",
+    titulo: String? = "Registro falhou",
     textoAcao: String = "OK",
 ) {
     Dialog(

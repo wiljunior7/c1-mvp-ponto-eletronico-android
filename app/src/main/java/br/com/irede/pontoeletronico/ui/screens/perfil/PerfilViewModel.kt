@@ -2,9 +2,9 @@ package br.com.irede.pontoeletronico.ui.screens.perfil
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.irede.pontoeletronico.data.repository.UsuarioRepositoryFake
 import br.com.irede.pontoeletronico.domain.model.Usuario
-import br.com.irede.pontoeletronico.domain.repository.UsuarioRepository
+import br.com.irede.pontoeletronico.session.DefaultSessionManager
+import br.com.irede.pontoeletronico.session.SessionManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -20,32 +20,31 @@ data class PerfilUiState(
 )
 
 /**
- * ViewModel da tela Perfil (MVVM). Busca os dados do usuario no repositorio.
+ * ViewModel da tela Perfil (MVVM): exibe o usuario da sessao e, ao sair,
+ * encerra a sessao (#41).
+ *
+ * O construtor sem argumentos usa uma sessao em memoria com um usuario de
+ * exemplo (@Preview / viewModel() padrao).
  */
 class PerfilViewModel(
-    private val repository: UsuarioRepository,
+    private val session: SessionManager,
 ) : ViewModel() {
-    constructor() : this(UsuarioRepositoryFake())
+    constructor() : this(DefaultSessionManager(Usuario(nome = "Mariana Souza Oliveira", email = "mariana@empresa.com")))
 
     private val _uiState = MutableStateFlow(PerfilUiState())
     val uiState: StateFlow<PerfilUiState> = _uiState.asStateFlow()
 
     init {
-        carregarUsuario()
-    }
-
-    private fun carregarUsuario() {
         viewModelScope.launch {
-            _uiState.update { it.copy(carregando = true) }
-            val usuario = repository.usuarioAtual()
+            val usuario = session.usuarioLogado()
             _uiState.update { it.copy(carregando = false, usuario = usuario) }
         }
     }
 
-    fun sair(onConcluido: () -> Unit) {
+    fun sair(aoSair: () -> Unit) {
         viewModelScope.launch {
-            repository.limparSessao()
-            onConcluido()
+            session.encerrar()
+            aoSair()
         }
     }
 }

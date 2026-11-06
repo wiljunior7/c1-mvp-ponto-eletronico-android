@@ -6,9 +6,12 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import br.com.irede.pontoeletronico.App
 import br.com.irede.pontoeletronico.domain.usecase.RegistrarPontoUseCase
+import br.com.irede.pontoeletronico.ui.screens.auth.CadastroViewModel
+import br.com.irede.pontoeletronico.ui.screens.auth.LoginViewModel
 import br.com.irede.pontoeletronico.ui.screens.dia.DiaViewModel
 import br.com.irede.pontoeletronico.ui.screens.dia.RegistroPontoViewModel
 import br.com.irede.pontoeletronico.ui.screens.historico.HistoricoViewModel
+import br.com.irede.pontoeletronico.ui.screens.perfil.PerfilViewModel
 
 /**
  * Factory unica dos ViewModels do app, injetando o repositorio real vindo do
@@ -21,6 +24,9 @@ object AppViewModelProvider {
             initializer { DiaViewModel(app().container.registroPontoRepository) }
             initializer { HistoricoViewModel(app().container.registroPontoRepository) }
             initializer { RegistroPontoViewModel(RegistrarPontoUseCase(app().container.registroPontoRepository)) }
+            initializer { LoginViewModel(app().container.authRepository, app().container.sessionManager) }
+            initializer { CadastroViewModel(app().container.authRepository) }
+            initializer { PerfilViewModel(app().container.sessionManager) }
         }
 }
 

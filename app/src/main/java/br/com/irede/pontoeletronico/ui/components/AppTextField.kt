@@ -30,6 +30,7 @@ import br.com.irede.pontoeletronico.ui.themes.AppTheme
  * Sem label flutuante: mostra apenas o [placeholder] (o rotulo acima do campo,
  * quando houver, fica a cargo da tela, como no Figma). O tipo de teclado e
  * configuravel por [keyboardType] (ex.: KeyboardType.Email, KeyboardType.Number).
+ * [readOnly] exibe um valor sem permitir edicao (ex.: dados do Perfil).
  * Para senha, use [AppPasswordField].
  */
 @Composable
@@ -39,11 +40,13 @@ fun AppTextField(
     modifier: Modifier = Modifier,
     error: Boolean = false,
     keyboardType: KeyboardType = KeyboardType.Text,
+    readOnly: Boolean = false,
 ) {
     OutlinedTextField(
         state = state,
         placeholder = { Text(placeholder) },
         isError = error,
+        readOnly = readOnly,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         shape = RoundedCornerShape(AppTheme.radius.radiusFull),
         colors = appTextFieldColors(),
@@ -86,6 +89,29 @@ fun AppPasswordField(
         colors = appTextFieldColors(),
         modifier = modifier.fillMaxWidth(),
     )
+}
+
+/**
+ * Campo de formulario do Figma: [rotulo] acima, o campo ([campo]) e, quando
+ * houver, a mensagem de [erro] abaixo (em vermelho, como "As senhas nao coincidem").
+ */
+@Composable
+fun AppCampo(
+    rotulo: String,
+    modifier: Modifier = Modifier,
+    erro: String? = null,
+    campo: @Composable () -> Unit,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.xs),
+    ) {
+        Text(text = rotulo, style = AppTheme.typography.titulo3, color = AppTheme.colors.onBackground)
+        campo()
+        if (erro != null) {
+            Text(text = erro, style = AppTheme.typography.legenda, color = AppTheme.colors.error)
+        }
+    }
 }
 
 @Composable

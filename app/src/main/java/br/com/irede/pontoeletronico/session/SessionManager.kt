@@ -1,18 +1,39 @@
 package br.com.irede.pontoeletronico.session
 
+import br.com.irede.pontoeletronico.domain.model.Usuario
+
 /**
- * Gerenciador de sessão do usuário.
- * Identifica se existe uma sessão ativa no aplicativo.
+ * Gerenciador de sessao do usuario (#41): guarda quem esta logado, para a
+ * Splash decidir entre Login e Main, o Perfil exibir os dados e o Sair limpar.
  */
 interface SessionManager {
-    fun hasActiveSession(): Boolean
+    suspend fun hasActiveSession(): Boolean
+
+    /** Usuario logado, ou null sem sessao. */
+    suspend fun usuarioLogado(): Usuario?
+
+    /** Abre a sessao apos um login bem-sucedido. */
+    suspend fun iniciar(usuario: Usuario)
+
+    /** Encerra a sessao (logout). */
+    suspend fun encerrar()
 }
 
 /**
- * Implementação de demonstração / mock para gerenciar a sessão.
+ * Sessao em memoria, para @Preview e testes. O app usa o SessionDataStore.
  */
 class DefaultSessionManager(
-    private val hasSession: Boolean = false,
+    private var usuario: Usuario? = null,
 ) : SessionManager {
-    override fun hasActiveSession(): Boolean = hasSession
+    override suspend fun hasActiveSession(): Boolean = usuario != null
+
+    override suspend fun usuarioLogado(): Usuario? = usuario
+
+    override suspend fun iniciar(usuario: Usuario) {
+        this.usuario = usuario
+    }
+
+    override suspend fun encerrar() {
+        usuario = null
+    }
 }

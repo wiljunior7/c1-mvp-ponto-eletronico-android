@@ -20,6 +20,8 @@ import kotlinx.coroutines.launch
 data class LoginUiState(
     val carregando: Boolean = false,
     val credenciaisInvalidas: Boolean = false,
+    /** Vira true ao tocar em ENTRAR: a partir dai os campos mostram seus erros. */
+    val tentouEntrar: Boolean = false,
 )
 
 /**
@@ -44,12 +46,24 @@ class LoginViewModel(
     val formularioValido: Boolean
         get() = ValidacaoAuth.loginValido(email.text.toString(), senha.text.toString())
 
-    /** E-mail digitado e invalido (vazio nao mostra erro). */
+    /** E-mail invalido: aparece ao digitar algo errado ou apos tocar em ENTRAR com ele vazio. */
     val emailInvalido: Boolean
-        get() = email.text.isNotEmpty() && !ValidacaoAuth.emailValido(email.text.toString())
+        get() =
+            (email.text.isNotEmpty() || _uiState.value.tentouEntrar) &&
+                !ValidacaoAuth.emailValido(email.text.toString())
 
+    /** Senha vazia so e acusada depois de tocar em ENTRAR. */
+    val senhaVazia: Boolean
+        get() = _uiState.value.tentouEntrar && senha.text.isEmpty()
+
+    /**
+     * ENTRAR fica sempre ativo (botao primario cheio, como no Figma); com o
+     * formulario invalido o toque so revela os erros nos campos.
+     */
     fun entrar(aoEntrar: () -> Unit) {
-        if (!formularioValido || _uiState.value.carregando) return
+        if (_uiState.value.carregando) return
+        _uiState.update { it.copy(tentouEntrar = true) }
+        if (!formularioValido) return
         viewModelScope.launch {
             _uiState.update { it.copy(carregando = true) }
             val usuario = auth.entrar(email.text.toString().trim(), senha.text.toString())

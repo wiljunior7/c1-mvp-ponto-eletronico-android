@@ -50,7 +50,7 @@ fun LoginScreen(
         email = viewModel.email,
         senha = viewModel.senha,
         emailInvalido = viewModel.emailInvalido,
-        podeEntrar = viewModel.formularioValido && !uiState.carregando,
+        senhaVazia = viewModel.senhaVazia,
         onEntrar = { viewModel.entrar(aoEntrar = onEntrar) },
         onCriarConta = onCriarConta,
         modifier = modifier,
@@ -70,7 +70,7 @@ private fun LoginConteudo(
     email: TextFieldState,
     senha: TextFieldState,
     emailInvalido: Boolean,
-    podeEntrar: Boolean,
+    senhaVazia: Boolean,
     onEntrar: () -> Unit,
     onCriarConta: () -> Unit,
     modifier: Modifier = Modifier,
@@ -110,14 +110,15 @@ private fun LoginConteudo(
                     keyboardType = KeyboardType.Email,
                 )
             }
-            AppCampo(rotulo = "Senha") {
-                AppPasswordField(state = senha, placeholder = "Digite sua senha")
+            AppCampo(rotulo = "Senha", erro = if (senhaVazia) "Informe sua senha." else null) {
+                AppPasswordField(state = senha, placeholder = "Digite sua senha", error = senhaVazia)
             }
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
                 // shortcut: sem tela de recuperacao no prototipo; ligar quando o back end tiver o fluxo.
                 TextButtonComponent(action = {}, text = "Esqueci minha senha", enable = true)
             }
-            PrimaryButton(action = onEntrar, text = "ENTRAR", enable = podeEntrar)
+            // Sempre ativo (primario cheio, como no Figma): desativado ele ficaria igual ao secundario.
+            PrimaryButton(action = onEntrar, text = "ENTRAR", enable = true)
             HorizontalDivider(color = AppTheme.colors.outline)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(text = "Não tem uma conta?", style = AppTheme.typography.legenda, color = AppTheme.colors.onSurface)
@@ -137,7 +138,7 @@ private fun LoginScreenPreview() {
             email = TextFieldState(),
             senha = TextFieldState(),
             emailInvalido = false,
-            podeEntrar = false,
+            senhaVazia = false,
             onEntrar = {},
             onCriarConta = {},
         )
@@ -152,7 +153,7 @@ private fun LoginScreenErroPreview() {
             email = TextFieldState("mariana@"),
             senha = TextFieldState("12345678"),
             emailInvalido = true,
-            podeEntrar = false,
+            senhaVazia = false,
             onEntrar = {},
             onCriarConta = {},
         )

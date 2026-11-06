@@ -41,7 +41,6 @@ fun PerfilScreen(
     val uiState by viewModel.uiState.collectAsState()
     PerfilConteudo(
         usuario = uiState.usuario,
-        podeSair = !uiState.carregando,
         onSair = { viewModel.sair(aoSair = onSairDaConta) },
         modifier = modifier,
     )
@@ -51,7 +50,6 @@ fun PerfilScreen(
 @Composable
 private fun PerfilConteudo(
     usuario: Usuario?,
-    podeSair: Boolean,
     onSair: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -67,7 +65,7 @@ private fun PerfilConteudo(
         CampoSomenteLeitura(rotulo = "Nome completo", valor = usuario?.nome.orEmpty())
         CampoSomenteLeitura(rotulo = "E-mail", valor = usuario?.email.orEmpty())
         Spacer(Modifier.weight(1f))
-        PrimaryButton(action = onSair, text = "SAIR DA CONTA", enable = podeSair)
+        PrimaryButton(action = onSair, text = "SAIR DA CONTA", enable = true)
     }
 }
 
@@ -108,7 +106,6 @@ private fun PerfilScreenPreview() {
     AppTheme {
         PerfilConteudo(
             usuario = Usuario(nome = "Mariana Souza Oliveira", email = "mariana@empresa.com"),
-            podeSair = true,
             onSair = {},
         )
     }

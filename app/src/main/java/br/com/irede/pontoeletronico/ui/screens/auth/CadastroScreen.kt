@@ -48,7 +48,6 @@ fun CadastroScreen(
         senha = viewModel.senha,
         confirmarSenha = viewModel.confirmarSenha,
         erros = uiState.erros,
-        carregando = uiState.carregando,
         onCriarConta = { viewModel.criarConta(aoCriar = onContaCriada) },
         onVoltar = onVoltar,
         modifier = modifier,
@@ -63,7 +62,6 @@ private fun CadastroConteudo(
     senha: TextFieldState,
     confirmarSenha: TextFieldState,
     erros: Map<CampoCadastro, String>,
-    carregando: Boolean,
     onCriarConta: () -> Unit,
     onVoltar: () -> Unit,
     modifier: Modifier = Modifier,
@@ -109,7 +107,7 @@ private fun CadastroConteudo(
             )
         }
         Spacer(modifier = Modifier.height(AppTheme.spacing.xl))
-        PrimaryButton(action = onCriarConta, text = "CRIAR CONTA", enable = !carregando)
+        PrimaryButton(action = onCriarConta, text = "CRIAR CONTA", enable = true)
         Row(modifier = Modifier.align(Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
             Text(text = "Já tem uma conta?", style = AppTheme.typography.legenda, color = AppTheme.colors.onBackground)
             TextButtonComponent(action = onVoltar, text = "Entrar", enable = true)
@@ -127,7 +125,6 @@ private fun CadastroScreenPreview() {
             senha = TextFieldState(),
             confirmarSenha = TextFieldState(),
             erros = emptyMap(),
-            carregando = false,
             onCriarConta = {},
             onVoltar = {},
         )
@@ -144,7 +141,6 @@ private fun CadastroScreenErroPreview() {
             senha = TextFieldState("12345678"),
             confirmarSenha = TextFieldState("1234567"),
             erros = mapOf(CampoCadastro.CONFIRMAR_SENHA to "As senhas não coincidem."),
-            carregando = false,
             onCriarConta = {},
             onVoltar = {},
         )

@@ -111,7 +111,14 @@ fun AppNavHost(
                     }
 
                     Destination.Perfil -> {
-                        PerfilScreen(modifier = conteudoModifier)
+                        PerfilScreen(
+                            modifier = conteudoModifier,
+                            onSairDaConta = {
+                                navController.navigate(AppRoutes.LOGIN) {
+                                    popUpTo(AppRoutes.MAIN) { inclusive = true }
+                                }
+                            },
+                        )
                     }
                 }
             }

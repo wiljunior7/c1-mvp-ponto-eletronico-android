@@ -17,6 +17,10 @@ class UsuarioRepositoryFake : UsuarioRepository {
         )
     }
 
+    override suspend fun limparSessao() {
+        // fazer a lógica real de limpar sessão depois quando tiver usuario real.
+    }
+
     private companion object {
         const val LATENCIA_MOCK = 800L
     }

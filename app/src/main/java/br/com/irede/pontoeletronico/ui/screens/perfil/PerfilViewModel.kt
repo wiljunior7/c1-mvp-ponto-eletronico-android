@@ -41,4 +41,11 @@ class PerfilViewModel(
             _uiState.update { it.copy(carregando = false, usuario = usuario) }
         }
     }
+
+    fun sair(onConcluido: () -> Unit) {
+        viewModelScope.launch {
+            repository.limparSessao()
+            onConcluido()
+        }
+    }
 }

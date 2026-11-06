@@ -38,12 +38,14 @@ fun AppTextField(
     placeholder: String,
     modifier: Modifier = Modifier,
     error: Boolean = false,
+    readOnly: Boolean = false,
     keyboardType: KeyboardType = KeyboardType.Text,
 ) {
     OutlinedTextField(
         state = state,
         placeholder = { Text(placeholder) },
         isError = error,
+        readOnly = readOnly,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         shape = RoundedCornerShape(AppTheme.radius.radiusFull),
         colors = appTextFieldColors(),

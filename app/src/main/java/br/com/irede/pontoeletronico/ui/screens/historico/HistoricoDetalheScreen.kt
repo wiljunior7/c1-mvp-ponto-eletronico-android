@@ -9,11 +9,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -37,7 +35,7 @@ import br.com.irede.pontoeletronico.R
 import br.com.irede.pontoeletronico.domain.model.RegistroDia
 import br.com.irede.pontoeletronico.domain.model.RegistroPonto
 import br.com.irede.pontoeletronico.domain.model.TipoRegistro
-import br.com.irede.pontoeletronico.ui.components.PrimaryButton
+import br.com.irede.pontoeletronico.ui.components.SecundaryButton
 import br.com.irede.pontoeletronico.ui.themes.AppTheme
 import java.time.Duration
 import java.time.LocalDate
@@ -73,9 +71,10 @@ fun HistoricoDetalheScreen(
             Text(text = "Detalhes do Registro", style = AppTheme.typography.texto)
         }
 
-        Spacer(modifier = Modifier.height(AppTheme.spacing.xl))
-
-        Column(modifier = Modifier.background(AppTheme.colors.surface, shape = AppTheme.shapes.large).padding(AppTheme.spacing.md)) {
+        Column(
+            modifier = Modifier.background(AppTheme.colors.surface, shape = AppTheme.shapes.large).padding(AppTheme.spacing.md),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.lg),
+        ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -122,8 +121,7 @@ fun HistoricoDetalheScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(AppTheme.spacing.lg))
-            PrimaryButton(onContestar, "Contestar ponto", true)
+            SecundaryButton(action = onContestar, text = "Contestar ponto", enable = true)
         }
     }
 }
@@ -132,7 +130,7 @@ fun HistoricoDetalheScreen(
 fun RegistroCard(registro: RegistroPonto) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.md),
     ) {
         Box(
             modifier =

@@ -76,7 +76,8 @@ fun AppDialog(
 
 /**
  * Variante de sucesso: diálogo com ícone de confirmação e título. Usado no
- * feedback de ponto registrado. [onConcluir] é disparado ao fechar.
+ * feedback de ponto registrado e na contestação em análise. [onConcluir] é
+ * disparado ao fechar ou, se houver [textoAcao], pelo botão de ação.
  */
 @Composable
 fun AppDialogSucesso(
@@ -84,6 +85,7 @@ fun AppDialogSucesso(
     modifier: Modifier = Modifier,
     titulo: String = "Ponto registrado",
     descricao: String? = null,
+    textoAcao: String? = null,
 ) {
     Dialog(
         onDismissRequest = onConcluir,
@@ -95,6 +97,7 @@ fun AppDialogSucesso(
             icone = Icons.Filled.CheckCircle,
             corIcone = AppTheme.colors.success,
             conteudo = descricao?.let { texto -> { DialogDescricao(texto) } },
+            acoes = textoAcao?.let { texto -> { SecundaryButton(action = onConcluir, text = texto, enable = true) } },
         )
     }
 }

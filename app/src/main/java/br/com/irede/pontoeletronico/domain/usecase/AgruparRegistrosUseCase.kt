@@ -5,6 +5,7 @@ import br.com.irede.pontoeletronico.domain.model.RegistroPonto
 import br.com.irede.pontoeletronico.domain.model.TipoRegistro
 import java.time.Duration
 import java.time.LocalDateTime
+import java.time.temporal.ChronoUnit
 
 /**
  * Agrupa as batidas por dia e calcula o total trabalhado de cada dia (#42),
@@ -36,15 +37,17 @@ class AgruparRegistrosUseCase {
         var total = Duration.ZERO
         var entradaAberta: LocalDateTime? = null
         for (registro in ordenados) {
+            // Minutos cheios: o total bate com os horarios exibidos (HH:mm), sem segundos ocultos.
+            val horario = registro.dataHora.truncatedTo(ChronoUnit.MINUTES)
             when (registro.tipo) {
                 TipoRegistro.ENTRADA -> {
-                    if (entradaAberta == null) entradaAberta = registro.dataHora
+                    if (entradaAberta == null) entradaAberta = horario
                 }
 
                 TipoRegistro.SAIDA -> {
                     val entrada = entradaAberta
                     if (entrada != null) {
-                        total = total.plus(Duration.between(entrada, registro.dataHora))
+                        total = total.plus(Duration.between(entrada, horario))
                         entradaAberta = null
                     }
                 }

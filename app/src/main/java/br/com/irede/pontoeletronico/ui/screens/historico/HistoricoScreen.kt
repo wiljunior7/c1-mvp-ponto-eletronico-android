@@ -80,9 +80,9 @@ private val DATA_FORMATTER: DateTimeFormatter =
 /** Formata a data do dia para exibicao, ex.: "Terca-feira, 11/04/2026". */
 internal fun LocalDate.formatarData(): String = format(DATA_FORMATTER).replaceFirstChar { it.uppercase() }
 
-/** Formata o total trabalhado do dia para exibicao, ex.: "08:05h". */
+/** Formata o total trabalhado do dia para exibicao, ex.: "08h05min" (evita ler minutos como horas). */
 internal fun Duration.formatarTotal(): String {
     val horas = toHours()
     val minutos = toMinutes() % 60
-    return "%02d:%02dh".format(horas, minutos)
+    return "%02dh%02dmin".format(horas, minutos)
 }

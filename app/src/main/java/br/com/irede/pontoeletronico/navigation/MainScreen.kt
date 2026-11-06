@@ -31,7 +31,10 @@ import br.com.irede.pontoeletronico.ui.screens.perfil.PerfilScreen
  * dirigida pela rota atual deste NavController.
  */
 @Composable
-fun MainScreen(modifier: Modifier = Modifier) {
+fun MainScreen(
+    modifier: Modifier = Modifier,
+    onSairDaConta: () -> Unit = {},
+) {
     val tabController = rememberNavController()
     val backStackEntry by tabController.currentBackStackEntryAsState()
     val rotaAtual = backStackEntry?.destination?.route
@@ -101,7 +104,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
                 )
             }
             composable(Destination.Perfil.route) {
-                PerfilScreen()
+                PerfilScreen(onSairDaConta = onSairDaConta)
             }
         }
     }

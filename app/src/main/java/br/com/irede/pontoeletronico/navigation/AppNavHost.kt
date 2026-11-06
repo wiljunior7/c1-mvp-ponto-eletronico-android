@@ -1,21 +1,17 @@
 package br.com.irede.pontoeletronico.navigation
 
-feature/screen-splash
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.runtime.Composable
-feature/Telas-fase-C
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import br.com.irede.pontoeletronico.session.DefaultSessionManager
 import br.com.irede.pontoeletronico.session.SessionManager
-import br.com.irede.pontoeletronico.ui.components.AppBottomBar
 import br.com.irede.pontoeletronico.ui.splash.SplashScreen
 import br.com.irede.pontoeletronico.ui.themes.AppTheme
 
@@ -65,7 +61,13 @@ fun AppNavHost(
         }
 
         composable(AppRoutes.MAIN) {
-            AppBottomBar()
+            MainScreen(
+                onSairDaConta = {
+                    navController.navigate(AppRoutes.LOGIN) {
+                        popUpTo(navController.graph.id) { inclusive = true }
+                    }
+                },
+            )
         }
     }
 }

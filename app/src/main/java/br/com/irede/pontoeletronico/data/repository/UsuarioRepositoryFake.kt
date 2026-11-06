@@ -15,6 +15,10 @@ class UsuarioRepositoryFake : UsuarioRepository {
             email = "maria.oliveira@email.com",
             cargo = "Desenvolvedora Android",
         )
+
+    }
+    override suspend fun limparSessao() {
+        // fazer a lógica real de limpar sessão depois quando tiver usuario real.
     }
 
     private companion object {

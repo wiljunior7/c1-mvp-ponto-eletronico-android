@@ -7,4 +7,6 @@ import br.com.irede.pontoeletronico.domain.model.Usuario
  */
 interface UsuarioRepository {
     suspend fun usuarioAtual(): Usuario
+    suspend fun limparSessao()
 }
+

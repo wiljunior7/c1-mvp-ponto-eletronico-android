@@ -62,6 +62,19 @@ class AgruparRegistrosUseCaseTest {
     }
 
     @Test
+    fun `soma em minutos cheios, ignorando os segundos ocultos na tela`() {
+        // Caso real: na tela 21:45-21:54 (9) + 21:56-22:04 (8) = 17 min; com segundos daria 16.
+        val registros =
+            listOf(
+                RegistroPonto(1, TipoRegistro.ENTRADA, LocalDateTime.of(2026, 11, 5, 21, 45, 36)),
+                RegistroPonto(2, TipoRegistro.SAIDA, LocalDateTime.of(2026, 11, 5, 21, 54, 39)),
+                RegistroPonto(3, TipoRegistro.ENTRADA, LocalDateTime.of(2026, 11, 5, 21, 56, 25)),
+                RegistroPonto(4, TipoRegistro.SAIDA, LocalDateTime.of(2026, 11, 5, 22, 4, 0)),
+            )
+        assertEquals(Duration.ofMinutes(17), agrupar(registros).single().totalTrabalhado)
+    }
+
+    @Test
     fun `entrada sem saida nao conta no total`() {
         val registros = listOf(ponto(1, TipoRegistro.ENTRADA, 2026, 4, 15, 8, 0))
         assertEquals(Duration.ZERO, agrupar(registros).single().totalTrabalhado)

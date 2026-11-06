@@ -23,4 +23,5 @@ val brandType =
                 fontSize = 30.sp,
                 fontFeatureSettings = "tnum", // dígitos de largura fixa.
             ),
+        botao = TextStyle(fontWeight = FontWeight.Bold, fontSize = 14.sp),
     )

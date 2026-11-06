@@ -86,7 +86,7 @@ fun RegistroPontoModal(
                 enabled = seletorHabilitado,
             )
         },
-        acoes = { PrimaryButton(action = onConfirmar, text = "Registrar", enable = true) },
+        acoes = { PrimaryButton(action = onConfirmar, text = "REGISTRAR", enable = true) },
     )
 }
 

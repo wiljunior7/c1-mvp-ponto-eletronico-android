@@ -29,7 +29,7 @@ data class PerfilUiState(
 class PerfilViewModel(
     private val session: SessionManager,
 ) : ViewModel() {
-    constructor() : this(DefaultSessionManager(Usuario(nome = "Mariana Souza Oliveira", email = "mariana@empresa.com")))
+    constructor() : this(DefaultSessionManager(Usuario(id = 1, nome = "Mariana Souza Oliveira", funcao = "Analista de RH")))
 
     private val _uiState = MutableStateFlow(PerfilUiState())
     val uiState: StateFlow<PerfilUiState> = _uiState.asStateFlow()

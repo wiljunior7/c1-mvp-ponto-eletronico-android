@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import java.time.Duration
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 
 /**
@@ -29,9 +30,8 @@ class RegistroPontoRepositoryFake : RegistroPontoRepository {
 
     override suspend fun ultimoRegistro(): RegistroPonto? = null
 
-    override suspend fun registrar(registro: RegistroPonto) {
-        // No-op no fake: nao ha persistencia em memoria nesta fase de mock.
-    }
+    // No-op no fake (so serve aos previews): devolve a batida sem guardar.
+    override suspend fun registrar(tipo: TipoRegistro): RegistroPonto = RegistroPonto(id = 0, tipo = tipo, dataHora = LocalDateTime.now())
 
     private fun diaMock(
         data: LocalDate,

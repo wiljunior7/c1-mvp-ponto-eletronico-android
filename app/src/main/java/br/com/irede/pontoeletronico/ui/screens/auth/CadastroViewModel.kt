@@ -34,7 +34,8 @@ class CadastroViewModel(
     constructor() : this(AuthRepositoryFake())
 
     val nome = TextFieldState()
-    val email = TextFieldState()
+    val cpf = TextFieldState()
+    val funcao = TextFieldState()
     val senha = TextFieldState()
     val confirmarSenha = TextFieldState()
 
@@ -46,7 +47,8 @@ class CadastroViewModel(
         val erros =
             ValidacaoAuth.errosCadastro(
                 nome = nome.text.toString(),
-                email = email.text.toString(),
+                cpf = cpf.text.toString(),
+                funcao = funcao.text.toString(),
                 senha = senha.text.toString(),
                 confirmarSenha = confirmarSenha.text.toString(),
             )
@@ -58,7 +60,8 @@ class CadastroViewModel(
             val criada =
                 auth.cadastrar(
                     nome = nome.text.toString().trim(),
-                    email = email.text.toString().trim(),
+                    cpf = ValidacaoAuth.soDigitos(cpf.text.toString()),
+                    funcao = funcao.text.toString().trim(),
                     senha = senha.text.toString(),
                 )
             if (criada) {
@@ -66,7 +69,7 @@ class CadastroViewModel(
                 aoCriar()
             } else {
                 _uiState.update {
-                    it.copy(carregando = false, erros = mapOf(CampoCadastro.EMAIL to "Este e-mail já está cadastrado."))
+                    it.copy(carregando = false, erros = mapOf(CampoCadastro.CPF to "Este CPF já está cadastrado."))
                 }
             }
         }

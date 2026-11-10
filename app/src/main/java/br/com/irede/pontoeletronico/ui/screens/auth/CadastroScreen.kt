@@ -31,8 +31,9 @@ import br.com.irede.pontoeletronico.ui.components.TextButtonComponent
 import br.com.irede.pontoeletronico.ui.themes.AppTheme
 
 /**
- * Tela Criar conta, fiel ao Figma: nome completo, e-mail, senha e confirmacao,
- * com os erros abaixo de cada campo (ex.: "As senhas nao coincidem.").
+ * Tela Criar conta no layout do Figma, com os campos que a API pede
+ * (`POST /usuarios { cpf, funcao, nome, senha }`): nome, CPF, funcao, senha e
+ * confirmacao, com os erros abaixo de cada campo (ex.: "As senhas nao coincidem.").
  */
 @Composable
 fun CadastroScreen(
@@ -44,7 +45,8 @@ fun CadastroScreen(
     val uiState by viewModel.uiState.collectAsState()
     CadastroConteudo(
         nome = viewModel.nome,
-        email = viewModel.email,
+        cpf = viewModel.cpf,
+        funcao = viewModel.funcao,
         senha = viewModel.senha,
         confirmarSenha = viewModel.confirmarSenha,
         erros = uiState.erros,
@@ -58,7 +60,8 @@ fun CadastroScreen(
 @Composable
 private fun CadastroConteudo(
     nome: TextFieldState,
-    email: TextFieldState,
+    cpf: TextFieldState,
+    funcao: TextFieldState,
     senha: TextFieldState,
     confirmarSenha: TextFieldState,
     erros: Map<CampoCadastro, String>,
@@ -88,13 +91,16 @@ private fun CadastroConteudo(
         AppCampo(rotulo = "Nome completo", erro = erros[CampoCadastro.NOME]) {
             AppTextField(state = nome, placeholder = "Seu nome completo", error = CampoCadastro.NOME in erros)
         }
-        AppCampo(rotulo = "E-mail", erro = erros[CampoCadastro.EMAIL]) {
+        AppCampo(rotulo = "CPF", erro = erros[CampoCadastro.CPF]) {
             AppTextField(
-                state = email,
-                placeholder = "você@exemplo.com",
-                error = CampoCadastro.EMAIL in erros,
-                keyboardType = KeyboardType.Email,
+                state = cpf,
+                placeholder = "Somente os 11 números",
+                error = CampoCadastro.CPF in erros,
+                keyboardType = KeyboardType.Number,
             )
+        }
+        AppCampo(rotulo = "Função", erro = erros[CampoCadastro.FUNCAO]) {
+            AppTextField(state = funcao, placeholder = "Ex.: Analista de RH", error = CampoCadastro.FUNCAO in erros)
         }
         AppCampo(rotulo = "Senha", erro = erros[CampoCadastro.SENHA]) {
             AppPasswordField(state = senha, placeholder = "Mínimo de 8 caracteres", error = CampoCadastro.SENHA in erros)
@@ -121,7 +127,8 @@ private fun CadastroScreenPreview() {
     AppTheme {
         CadastroConteudo(
             nome = TextFieldState(),
-            email = TextFieldState(),
+            cpf = TextFieldState(),
+            funcao = TextFieldState(),
             senha = TextFieldState(),
             confirmarSenha = TextFieldState(),
             erros = emptyMap(),
@@ -137,7 +144,8 @@ private fun CadastroScreenErroPreview() {
     AppTheme {
         CadastroConteudo(
             nome = TextFieldState("Mariana Souza Oliveira"),
-            email = TextFieldState("mariana@empresa.com"),
+            cpf = TextFieldState("12345678909"),
+            funcao = TextFieldState("Analista de RH"),
             senha = TextFieldState("12345678"),
             confirmarSenha = TextFieldState("1234567"),
             erros = mapOf(CampoCadastro.CONFIRMAR_SENHA to "As senhas não coincidem."),

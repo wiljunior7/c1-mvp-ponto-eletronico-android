@@ -2,21 +2,32 @@ package br.com.irede.pontoeletronico.domain.repository
 
 import br.com.irede.pontoeletronico.domain.model.Usuario
 
+/** Resultado de um login aceito: o usuario e o token JWT da API. */
+data class SessaoAutenticada(
+    val usuario: Usuario,
+    val token: String,
+)
+
 /**
- * Contrato de autenticacao (#41). Hoje implementado por um fake em memoria;
- * na integracao, a versao de rede chama o back end (login e cadastro).
+ * Contrato de autenticacao (#41), espelhando a API Java:
+ * - [entrar] → `POST /auth/login` `{ cpf, senha }`
+ * - [cadastrar] → `POST /usuarios` `{ cpf, funcao, nome, senha }`
+ *
+ * Hoje implementado por um fake em memoria; a versao de rede entra no lugar
+ * dele no AppContainer (issue de integracao).
  */
 interface AuthRepository {
-    /** Usuario das credenciais, ou null se nao existe conta com esse e-mail e senha. */
+    /** Sessao do usuario, ou null se o CPF ou a senha forem invalidos (HTTP 401). */
     suspend fun entrar(
-        email: String,
+        cpf: String,
         senha: String,
-    ): Usuario?
+    ): SessaoAutenticada?
 
-    /** Cria a conta; false se o e-mail ja estiver cadastrado. */
+    /** Cria a conta; false se o CPF ja estiver cadastrado. */
     suspend fun cadastrar(
         nome: String,
-        email: String,
+        cpf: String,
+        funcao: String,
         senha: String,
     ): Boolean
 }

@@ -36,7 +36,7 @@ class LoginViewModel(
 ) : ViewModel() {
     constructor() : this(AuthRepositoryFake(), DefaultSessionManager())
 
-    val email = TextFieldState()
+    val cpf = TextFieldState()
     val senha = TextFieldState()
 
     private val _uiState = MutableStateFlow(LoginUiState())
@@ -44,13 +44,11 @@ class LoginViewModel(
 
     /** Le os campos (estado do Compose), entao recompõe a cada digitacao. */
     val formularioValido: Boolean
-        get() = ValidacaoAuth.loginValido(email.text.toString(), senha.text.toString())
+        get() = ValidacaoAuth.loginValido(cpf.text.toString(), senha.text.toString())
 
-    /** E-mail invalido: aparece ao digitar algo errado ou apos tocar em ENTRAR com ele vazio. */
-    val emailInvalido: Boolean
-        get() =
-            (email.text.isNotEmpty() || _uiState.value.tentouEntrar) &&
-                !ValidacaoAuth.emailValido(email.text.toString())
+    /** CPF invalido: so depois de tocar em ENTRAR (enquanto digita, ainda nao tem 11 digitos). */
+    val cpfInvalido: Boolean
+        get() = _uiState.value.tentouEntrar && !ValidacaoAuth.cpfValido(cpf.text.toString())
 
     /** Senha vazia so e acusada depois de tocar em ENTRAR. */
     val senhaVazia: Boolean
@@ -66,11 +64,11 @@ class LoginViewModel(
         if (!formularioValido) return
         viewModelScope.launch {
             _uiState.update { it.copy(carregando = true) }
-            val usuario = auth.entrar(email.text.toString().trim(), senha.text.toString())
-            if (usuario == null) {
+            val sessao = auth.entrar(ValidacaoAuth.soDigitos(cpf.text.toString()), senha.text.toString())
+            if (sessao == null) {
                 _uiState.update { it.copy(carregando = false, credenciaisInvalidas = true) }
             } else {
-                session.iniciar(usuario)
+                session.iniciar(sessao.usuario, sessao.token)
                 _uiState.update { it.copy(carregando = false) }
                 aoEntrar()
             }

@@ -29,8 +29,8 @@ import br.com.irede.pontoeletronico.ui.components.PrimaryButton
 import br.com.irede.pontoeletronico.ui.themes.AppTheme
 
 /**
- * Tela Meu perfil (#35), fiel ao Figma: foto, nome completo e e-mail (so
- * leitura, vindos da sessao) e SAIR DA CONTA, que encerra a sessao.
+ * Tela Meu perfil (#35), no layout do Figma: foto, nome completo e funcao (so
+ * leitura, vindos da sessao; a API nao tem e-mail) e SAIR DA CONTA, que encerra a sessao.
  */
 @Composable
 fun PerfilScreen(
@@ -63,7 +63,7 @@ private fun PerfilConteudo(
         Text(text = "Meu perfil", style = AppTheme.typography.titulo1, color = AppTheme.colors.onBackground)
         FotoPerfil(modifier = Modifier.align(Alignment.CenterHorizontally))
         CampoSomenteLeitura(rotulo = "Nome completo", valor = usuario?.nome.orEmpty())
-        CampoSomenteLeitura(rotulo = "E-mail", valor = usuario?.email.orEmpty())
+        CampoSomenteLeitura(rotulo = "Função", valor = usuario?.funcao.orEmpty())
         Spacer(Modifier.weight(1f))
         PrimaryButton(action = onSair, text = "SAIR DA CONTA", enable = true)
     }
@@ -105,7 +105,7 @@ private const val FRACAO_FOTO = 0.3f
 private fun PerfilScreenPreview() {
     AppTheme {
         PerfilConteudo(
-            usuario = Usuario(nome = "Mariana Souza Oliveira", email = "mariana@empresa.com"),
+            usuario = Usuario(id = 1, nome = "Mariana Souza Oliveira", funcao = "Analista de RH"),
             onSair = {},
         )
     }

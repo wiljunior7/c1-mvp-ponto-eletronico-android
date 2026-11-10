@@ -2,6 +2,7 @@ package br.com.irede.pontoeletronico.domain.repository
 
 import br.com.irede.pontoeletronico.domain.model.RegistroDia
 import br.com.irede.pontoeletronico.domain.model.RegistroPonto
+import br.com.irede.pontoeletronico.domain.model.TipoRegistro
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
@@ -22,6 +23,10 @@ interface RegistroPontoRepository {
     /** Ultima batida registrada (a mais recente), ou null se nao ha nenhuma. */
     suspend fun ultimoRegistro(): RegistroPonto?
 
-    /** Persiste uma batida. A regra de ponto (alternancia/janela) vive no RegistrarPontoUseCase (#40). */
-    suspend fun registrar(registro: RegistroPonto)
+    /**
+     * Grava uma batida do [tipo] e devolve o registro salvo, com o id e a hora
+     * carimbados por quem gravou (o banco local hoje; o servidor na integracao,
+     * via `POST /registros { tipo }`). A regra de ponto vive no RegistrarPontoUseCase (#40).
+     */
+    suspend fun registrar(tipo: TipoRegistro): RegistroPonto
 }

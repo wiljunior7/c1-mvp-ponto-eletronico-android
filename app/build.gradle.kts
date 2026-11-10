@@ -19,6 +19,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Endereco da API Java. 10.0.2.2 e o "localhost" do computador visto pelo emulador;
+        // 8080 e a porta padrao do Spring Boot. Para a EC2, troque pelo endereco do servidor.
+        buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8080/\"")
     }
 
     buildTypes {
@@ -36,6 +40,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true // gera BuildConfig.API_BASE_URL
     }
 }
 
@@ -44,6 +49,9 @@ dependencies {
     implementation(libs.androidx.room.runtime) // Room: persistencia local (inclui suporte a coroutines/Flow desde 2.7)
     ksp(libs.androidx.room.compiler) // gerador de codigo do Room (KSP)
     implementation(libs.androidx.datastore.preferences) // DataStore: sessao
+    implementation(libs.retrofit) // cliente HTTP da API Java
+    implementation(libs.retrofit.converter.gson) // JSON <-> DTOs
+    implementation(libs.okhttp) // interceptor do token (Authorization: Bearer)
     implementation("androidx.compose.material:material-icons-extended") // dependencia dos icones
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

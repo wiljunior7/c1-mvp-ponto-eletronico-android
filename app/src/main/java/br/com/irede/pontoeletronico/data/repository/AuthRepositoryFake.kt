@@ -2,14 +2,15 @@ package br.com.irede.pontoeletronico.data.repository
 
 import br.com.irede.pontoeletronico.domain.model.Usuario
 import br.com.irede.pontoeletronico.domain.repository.AuthRepository
+import br.com.irede.pontoeletronico.domain.repository.SessaoAutenticada
 import kotlinx.coroutines.delay
 
 /**
- * Autenticacao FAKE em memoria, ate existir o back end. Comeca com uma conta
- * de demonstracao ([EMAIL_DEMO]/[SENHA_DEMO]); a tela Criar conta adiciona outras.
+ * Autenticacao FAKE em memoria, ate a integracao com a API. Comeca com uma
+ * conta de demonstracao ([CPF_DEMO]/[SENHA_DEMO]); a tela Criar conta adiciona outras.
  *
  * shortcut: contas criadas somem ao fechar o app (so a sessao persiste); trocar
- * pela implementacao de rede na integracao com o back end.
+ * pela implementacao de rede no AppContainer na integracao com o back end.
  */
 class AuthRepositoryFake(
     private val latenciaMs: Long = LATENCIA_MOCK,
@@ -21,31 +22,32 @@ class AuthRepositoryFake(
 
     private val contas =
         mutableMapOf(
-            EMAIL_DEMO to Conta(Usuario(nome = "Mariana Souza Oliveira", email = EMAIL_DEMO), SENHA_DEMO),
+            CPF_DEMO to Conta(Usuario(id = 1, nome = "Mariana Souza Oliveira", funcao = "Analista de RH"), SENHA_DEMO),
         )
 
     override suspend fun entrar(
-        email: String,
+        cpf: String,
         senha: String,
-    ): Usuario? {
+    ): SessaoAutenticada? {
         delay(latenciaMs)
-        return contas[email.lowercase()]?.takeIf { it.senha == senha }?.usuario
+        val conta = contas[cpf]?.takeIf { it.senha == senha } ?: return null
+        return SessaoAutenticada(conta.usuario, token = "token-fake-${conta.usuario.id}")
     }
 
     override suspend fun cadastrar(
         nome: String,
-        email: String,
+        cpf: String,
+        funcao: String,
         senha: String,
     ): Boolean {
         delay(latenciaMs)
-        val chave = email.lowercase()
-        if (chave in contas) return false
-        contas[chave] = Conta(Usuario(nome = nome, email = email), senha)
+        if (cpf in contas) return false
+        contas[cpf] = Conta(Usuario(id = contas.size + 1L, nome = nome, funcao = funcao), senha)
         return true
     }
 
     companion object {
-        const val EMAIL_DEMO = "mariana@empresa.com"
+        const val CPF_DEMO = "12345678909"
         const val SENHA_DEMO = "12345678"
         private const val LATENCIA_MOCK = 600L
     }

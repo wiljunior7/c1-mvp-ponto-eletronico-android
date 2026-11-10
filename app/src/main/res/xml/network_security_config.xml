@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A API Java roda em HTTP (sem HTTPS), que o Android bloqueia por padrao.
+    Liberamos HTTP so para os hosts da API, nunca para o app inteiro.
+    10.0.2.2 = o computador local visto pelo emulador.
+    Na integracao com a EC2, adicione uma linha <domain> com o IP ou dominio do servidor.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

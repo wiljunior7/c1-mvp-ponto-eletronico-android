@@ -35,8 +35,9 @@ import br.com.irede.pontoeletronico.ui.themes.AppTheme
 
 /**
  * Tela de Login (#29), fiel ao Figma: fundo da marca com um cartao contendo o
- * logo, e-mail, senha (Mostrar/Ocultar), "Esqueci minha senha", ENTRAR e o link
- * para Criar conta. Credenciais invalidas abrem o dialogo de erro.
+ * logo, CPF, senha (Mostrar/Ocultar), "Esqueci minha senha", ENTRAR e o link
+ * para Criar conta. Credenciais invalidas abrem o dialogo de erro. O login e
+ * por CPF porque e o que a API aceita (`POST /auth/login { cpf, senha }`).
  */
 @Composable
 fun LoginScreen(
@@ -47,9 +48,9 @@ fun LoginScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     LoginConteudo(
-        email = viewModel.email,
+        cpf = viewModel.cpf,
         senha = viewModel.senha,
-        emailInvalido = viewModel.emailInvalido,
+        cpfInvalido = viewModel.cpfInvalido,
         senhaVazia = viewModel.senhaVazia,
         onEntrar = { viewModel.entrar(aoEntrar = onEntrar) },
         onCriarConta = onCriarConta,
@@ -58,7 +59,7 @@ fun LoginScreen(
     if (uiState.credenciaisInvalidas) {
         AppDialogErro(
             onConfirmar = viewModel::fecharErro,
-            descricao = "Não existe usuário cadastrado com este e-mail e senha.",
+            descricao = "CPF ou senha inválidos.",
             titulo = null,
         )
     }
@@ -67,9 +68,9 @@ fun LoginScreen(
 /** Desenho da tela, sem ViewModel (preview e testes). */
 @Composable
 private fun LoginConteudo(
-    email: TextFieldState,
+    cpf: TextFieldState,
     senha: TextFieldState,
-    emailInvalido: Boolean,
+    cpfInvalido: Boolean,
     senhaVazia: Boolean,
     onEntrar: () -> Unit,
     onCriarConta: () -> Unit,
@@ -102,12 +103,12 @@ private fun LoginConteudo(
                 colorFilter = ColorFilter.tint(AppTheme.colors.primary),
                 modifier = Modifier.fillMaxWidth(FRACAO_LOGO),
             )
-            AppCampo(rotulo = "Email", erro = if (emailInvalido) "Informe um e-mail válido." else null) {
+            AppCampo(rotulo = "CPF", erro = if (cpfInvalido) "Informe um CPF com 11 dígitos." else null) {
                 AppTextField(
-                    state = email,
-                    placeholder = "Digite seu email",
-                    error = emailInvalido,
-                    keyboardType = KeyboardType.Email,
+                    state = cpf,
+                    placeholder = "Digite seu CPF",
+                    error = cpfInvalido,
+                    keyboardType = KeyboardType.Number,
                 )
             }
             AppCampo(rotulo = "Senha", erro = if (senhaVazia) "Informe sua senha." else null) {
@@ -135,9 +136,9 @@ private const val FRACAO_LOGO = 0.4f
 private fun LoginScreenPreview() {
     AppTheme {
         LoginConteudo(
-            email = TextFieldState(),
+            cpf = TextFieldState(),
             senha = TextFieldState(),
-            emailInvalido = false,
+            cpfInvalido = false,
             senhaVazia = false,
             onEntrar = {},
             onCriarConta = {},
@@ -145,14 +146,14 @@ private fun LoginScreenPreview() {
     }
 }
 
-@Preview(showBackground = true, name = "Login - e-mail invalido")
+@Preview(showBackground = true, name = "Login - CPF invalido")
 @Composable
 private fun LoginScreenErroPreview() {
     AppTheme {
         LoginConteudo(
-            email = TextFieldState("mariana@"),
+            cpf = TextFieldState("1234567"),
             senha = TextFieldState("12345678"),
-            emailInvalido = true,
+            cpfInvalido = true,
             senhaVazia = false,
             onEntrar = {},
             onCriarConta = {},

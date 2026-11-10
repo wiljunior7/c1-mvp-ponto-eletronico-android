@@ -5,11 +5,13 @@ import br.com.irede.pontoeletronico.data.local.toDomain
 import br.com.irede.pontoeletronico.data.local.toEntity
 import br.com.irede.pontoeletronico.domain.model.RegistroDia
 import br.com.irede.pontoeletronico.domain.model.RegistroPonto
+import br.com.irede.pontoeletronico.domain.model.TipoRegistro
 import br.com.irede.pontoeletronico.domain.repository.RegistroPontoRepository
 import br.com.irede.pontoeletronico.domain.usecase.AgruparRegistrosUseCase
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
+import java.time.LocalDateTime
 
 /**
  * Implementacao real do repositorio sobre o Room. Fonte unica de verdade: le o
@@ -36,7 +38,8 @@ class RegistroPontoRepositoryRoom(
 
     override suspend fun ultimoRegistro(): RegistroPonto? = dao.ultimo()?.toDomain()
 
-    override suspend fun registrar(registro: RegistroPonto) {
-        dao.inserir(registro.toEntity())
+    override suspend fun registrar(tipo: TipoRegistro): RegistroPonto {
+        val registro = RegistroPonto(id = 0, tipo = tipo, dataHora = LocalDateTime.now())
+        return registro.copy(id = dao.inserir(registro.toEntity()))
     }
 }

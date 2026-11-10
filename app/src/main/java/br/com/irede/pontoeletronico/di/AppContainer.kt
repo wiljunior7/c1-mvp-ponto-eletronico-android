@@ -2,8 +2,11 @@ package br.com.irede.pontoeletronico.di
 
 import android.content.Context
 import androidx.room.Room
+import br.com.irede.pontoeletronico.BuildConfig
 import br.com.irede.pontoeletronico.data.local.AppDatabase
 import br.com.irede.pontoeletronico.data.local.SessionDataStore
+import br.com.irede.pontoeletronico.data.remote.ApiClient
+import br.com.irede.pontoeletronico.data.remote.PontoApi
 import br.com.irede.pontoeletronico.data.repository.AuthRepositoryFake
 import br.com.irede.pontoeletronico.data.repository.RegistroPontoRepositoryRoom
 import br.com.irede.pontoeletronico.domain.repository.AuthRepository
@@ -33,6 +36,12 @@ class AppContainer(
     val sessionManager: SessionManager = SessionDataStore(context.applicationContext)
 
     val authRepository: AuthRepository = AuthRepositoryFake()
+
+    /**
+     * Cliente da API Java, pronto para os repositorios de rede (integracao #85).
+     * O token sai da sessao a cada chamada.
+     */
+    val api: PontoApi by lazy { ApiClient.criar(BuildConfig.API_BASE_URL, sessionManager::tokenAtual) }
 
     private companion object {
         const val NOME_BANCO = "ponto.db"
